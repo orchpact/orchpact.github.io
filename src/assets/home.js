@@ -11,18 +11,23 @@
   };
   const contracts = {
     definition: {file: 'workflow.json · units[] 片段', value: unit, caption: 'reasoning 是能力槽位。实际模型标识留在使用方绑定中。'},
-    binding: {file: 'POST /api/v1/apps/{app}/install · 请求体', value: {bindings: {models: {reasoning: 'local-text-profile'}}}, caption: '安装时明确绑定模型。binding_revision 与 expected_revision 同时检查预览是否仍有效。'},
-    snapshot: {file: 'GET /api/v1/apps/{app}/runs/{id} · 选取字段', value: {
-      workflow: {id: 'department-review', revision: 1, sha256: '<definition-sha256>', application_binding_revision: 1, bindings: {models: {reasoning: 'local-text-profile'}}},
+    binding: {file: 'POST /api/v1/workflows/{id}/install', value: {
+      workflow_revision: 1, expected_revision: 0, bindings: {models: {reasoning: 'local-text-profile'}}
+    }, caption: '先预览固定的工作流修订与资源绑定，再将预览返回的 installed_revision 作为 expected_revision 提交安装。'},
+    invocation: {file: 'POST /api/v1/workflows/{id}/runs', value: {
+      operation: 'calculate', input: {records: [{id: 'source-a', amount: 3}, {id: 'source-b', amount: 5}]}, context: {}
+    }, caption: '使用平台会话和 Idempotency-Key 发起执行。服务使用当前 Workspace 已安装的修订，默认要求所选操作声明固定计划。'},
+    snapshot: {file: 'GET /api/v1/runs/{id} · 选取字段', value: {
+      workflow: {id: 'department-review', revision: 1, sha256: '<definition-sha256>', installation_revision: 1, bindings: {models: {reasoning: 'local-text-profile'}}},
       crew_runs: [{id: '<crew-id>', status: 'completed', roster: [{key: 'analyst', agent_id: '<agent-id>'}, {key: 'writer', agent_id: '<another-agent-id>'}]}]
     }, caption: '运行保留来源与资源绑定。crew_runs 将本次岗位与真实 Crew、Agent ID 关联；此处为字段示意。'}
   };
 
   const admission = {
     label: '身份与准入', badge: 'ADMISSION', title: '先明确这是谁的委托。',
-    description: '在服务端校验应用签名、Workspace 成员身份、幂等键及输入契约；付款人来自发起委托的身份。',
-    recordLabel: '准入边界 · 选取字段示意', record: {application: 'example-app', workspace: 'workspace-a', idempotency: 'key + content fingerprint', payer: 'initiating user'},
-    note: '共享定义不会混合应用身份、工作空间或余额。'
+    description: '服务端核对平台会话、Workspace 成员身份、幂等键与输入契约，并记录发起执行的账号为付款人。',
+    recordLabel: '准入边界 · 概念示意', record: {workflow: 'department-review', workspace: 'workspace-a', idempotency: 'key + content fingerprint', payer: 'initiating user'},
+    note: '同一 Workspace 与工作流中，相同幂等键和输入在安装升级后仍返回原执行。'
   };
   const snapshot = {
     label: '冻结工作快照', badge: 'SNAPSHOT', title: '保存本次执行所依据的约定。',

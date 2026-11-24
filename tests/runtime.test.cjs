@@ -50,5 +50,13 @@ test('author declarations use capability slots and the install body binds the lo
   assert.equal(declaration.model, 'reasoning');
   assert.equal(declaration.crew.process, 'sequential');
   assert.ok(declaration.crew.members.every(member => !Object.hasOwn(member, 'model_id')));
-  assert.deepEqual(contracts.binding.value, {bindings: {models: {reasoning: 'local-text-profile'}}});
+  assert.equal(contracts.binding.file, 'POST /api/v1/workflows/{id}/install');
+  assert.deepEqual(contracts.binding.value, {
+    workflow_revision: 1, expected_revision: 0, bindings: {models: {reasoning: 'local-text-profile'}}
+  });
+  assert.equal(contracts.invocation.file, 'POST /api/v1/workflows/{id}/runs');
+  assert.equal(contracts.invocation.value.operation, 'calculate');
+  assert.equal(contracts.snapshot.file, 'GET /api/v1/runs/{id} · 选取字段');
+  assert.equal(contracts.snapshot.value.workflow.installation_revision, 1);
+  assert.equal(scenarios.normal[0].record.workflow, contracts.snapshot.value.workflow.id);
 });

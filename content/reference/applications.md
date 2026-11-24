@@ -1,93 +1,67 @@
-# 应用接入
+# 直接运行工作流
 
-HTTP API 使用 `/api/v1` 前缀。浏览器通过产品同站网关访问，应用私钥留在网关。核心默认无需产品目录，静态托管由 `config/frontends.toml` 显式配置。
+Orchpact 的主流程不需要子应用、签名网关或产品域名。用户通过平台会话使用当前 Workspace，发布工作流，预览/安装资源，再提交输入。浏览器不会持有模型密钥；模型和工具调用继续由服务端执行。
 
-## 独立工作流与应用安装
+所有路径带 `/api/v1` 前缀。管理接口使用个人管理员会话或服务端提供的管理员 Bearer Token；普通用户接口执行 Workspace 成员和所有者检查。不要将管理 Token 写入网页。
 
-推荐接入路径是发布独立工作流，再为每个应用创建固定修订的绑定。以下路径均带 `/api/v1` 前缀；目录发布与全局应用改绑需要管理员身份，空间安装由所有者或管理员执行：
+## 发布、安装、执行
 
-1. `POST /workflows?revision=0` 发布新工作流，参考 [department-review.json](../examples/workflows/department-review.json)。更新已有资产时 revision 使用当前目录头修订。
-2. `POST /apps/{app}/binding` 创建独立应用，body 为 `{"name":"Analysis app","workflow_id":"department-review","workflow_revision":1,"expected_revision":0}`。工作流修订必须明确存在，更新绑定使用当前应用修订。
-3. 在目标 Workspace 调用 `POST /apps/{app}/preview`，body 为 `{"bindings":{"models":{"reasoning":"your-text-profile"}}}`。只读检查职责、操作与模型能力。
-4. 确认后调用 `POST /apps/{app}/install?expected_revision=N&binding_revision=M`，提交相同 bindings；N 为当前空间安装修订，新建为 0，M 为预览返回的应用修订。安装由空间所有者或管理员执行，任一修订变化都拒绝旧预览。
+1. 管理员 `POST /workflows?revision=0` 发布 `orchpact-workflow` 定义；更新时 revision 为当前目录头修订。
+2. `POST /workflows/{id}/preview` 提交明确的 `workflow_revision` 和本地 `bindings`，只读校验能力与工具授权。
+3. 所有者或管理员 `POST /workflows/{id}/install` 提交同样内容及预览返回的 `expected_revision`，显式更新当前 Workspace 安装。安装修订发生冲突返回 409。
+4. `POST /workflows/{id}/runs` 提交 `{operation,input,context}`，必填 `Idempotency-Key`。实际使用当前空间已安装的明确修订，不隐式跟随目录 latest。
+5. `GET /runs/{id}` 查询状态、产物、验收、证据、用量和可重试工作。
 
-组织使用 `key` / `parent` 稳定别名，operation 和计划节点使用 `unit` 引用别名；定义不能携带实例 UUID、实际模型绑定或凭据。结构、Schema、文件名、环路和返工范围先校验，能力不足的安装/调用整体回滚。CrewAI 运行对象由平台按团队声明创建，消费应用只提交操作输入。
+新发起的直接执行默认要求所选操作声明固定 `execution_plan`，否则返回 409 `fixed_plan_required`。有意试验自主规划时，在实例的 `config/execution.toml` 中设置 `[execution]` 下的 `allow_experimental_planning = true` 并重启。已受理执行、幂等回读及历史兼容入口沿用原行为。
 
-`GET /apps/{app}` 返回应用 revision、installed_revision、操作、manifest 和固定的 workflow 来源。应用更新引用不会自动升级空间，显式升级保留旧任务引用的组织与快照。完整修订与权限语义见 [工作流协议](WORKFLOWS.md)。
+安装请求示例：
 
-接入脚本可以调用 `orchpact.interfaces.client.configure`：
+```json
+{"workflow_revision":1,"expected_revision":0,"bindings":{"models":{"reasoning":"your-text-profile"}}}
+```
+
+管理员提供者配置中的工具策略可以使用 `workspace_ids` 和 `workflow_ids` 限制范围。旧 `application_ids` 仅用于历史执行范围，不能替代新工作流授权；已有策略不会被自动放宽。定义只引用逻辑模型/工具槽位，不填写 endpoint、凭据、用户或 Workspace。
+
+发布不改变已安装版本；安装升级不改变旧执行。相同 Workspace、工作流、幂等键在安装升级前后仍返回原执行，内容不同返回 409，不再次扣费。模型、工具、付款人、价格和验收规则在既有快照边界固定。
 
 ```sh
 uv run python examples/register-workflow.py examples/workflows/department-review.json \
-  --application analysis-app --url http://127.0.0.1:8780
-# 本地绑定文件只包含 {"models":{"reasoning":"your-text-profile"}}。
-# 显式发布新修订、更新此应用引用并升级指定空间：
-uv run python examples/register-workflow.py examples/workflows/department-review.json \
-  --application analysis-app --url http://127.0.0.1:8780 \
-  --update --workspace WORKSPACE_ID --install --bindings /absolute/private/bindings.json
+  --install --bindings /absolute/private/bindings.json
 ```
 
-管理凭据只从环境 `ORCHPACT_API_TOKEN` 读取。普通代码发布不加 `--update`。客户端的 `--update` 明确发布修订并更新所选应用引用；`--install` 才执行空间安装，其他应用继续保持原引用。更新职责时保留已有启用与签名开关。
+客户端从环境读取 `ORCHPACT_API_TOKEN`；`--update` 才发布新修订，`--install` 才安装，登记与安装不会发起模型调用。管理台工作流目录也提供预览安装和直接运行。
 
-按应用登记的内联组织包使用 `POST /organization-packages?revision=N`，示例见 [evidence-team.json](../examples/evidence-team.json)。已绑定独立工作流的应用拒绝由此覆盖；多应用共享定义使用上述独立目录方式。内联组织包同样不携带账号、密钥或运行历史。
+## 查询与控制
 
-## 请求与查询
-
-以下路径均带 `/api/v1` 前缀：
-
-| 操作 | 入口 |
+| 操作 | 接口 |
 | --- | --- |
-| 发起委托 | `POST /apps/{app}/runs`，`Idempotency-Key` 必填 |
-| 查询/列出 | `GET /apps/{app}/runs/{id}` / `/runs` |
-| 轻量分页 | `GET /apps/{app}/runs-page?limit=25&cursor=…` |
-| 文档 | `GET/PUT /apps/{app}/documents/{key}`，写入 `{revision,value}` |
-| 项目命令 | `POST /runs/{id}/commands`，`{key,action,revision,payload}` |
-| 取消/重试 | `POST /runs/{id}/cancel` / `/work-items/{task}/retry` |
-| 回答问题 | `POST /questions/{id}/answers`，`{content}` |
-| 账务与事件 | `GET /runs/{id}/usage`、`/requests`、`/events` |
-| 回执 | `GET /requests/{id}`，返回 `{request,receipt}` |
-| 文件 | `GET /artifacts/{id}`、`/download`、`/preview` |
+| 当前空间安装 | `GET /workflows/{id}/installation` |
+| 当前空间该工作流的历史执行 | `GET /workflows/{id}/runs?limit=100` |
+| 执行与交付 | `GET /runs/{id}` |
+| 取消 | `POST /runs/{id}/cancel` |
+| 明确重试 | `POST /work-items/{id}/retry`，附幂等键 |
+| 计划/验收命令 | `POST /runs/{id}/commands` |
+| 回答问题 | `POST /questions/{id}/answers` |
+| 用量与调用 | `GET /runs/{id}/usage`、`/requests` |
+| 事件 | `GET /runs/{id}/events` |
+| 供应商回执 | `GET /requests/{id}` |
+| 验证证据 | `GET /verification-evidence/{id}` |
+| 产物元数据与下载 | `GET /artifacts/{id}`、`/download`、`/preview` |
 | 尝试 | `GET /work-items/{id}/attempts` |
-| 授权 | `GET/POST /runs/{id}/mandates`，`DELETE …/mandates/{id}` |
+| 工具 UNKNOWN 只读对账 | `POST /tool-invocations/{id}/reconcile` |
+| 读取待审批外部写操作的目标和参数 | `GET /runs/{id}/tool-approvals/{approval}` |
+| 批准或拒绝一次外部写操作 | `POST /runs/{id}/tool-approvals/{approval}/decision`，提交 `{approval_digest,decision}`，其中 `decision` 为 `approve` 或 `reject` |
 
-查询 run 返回 id、root_task_id、status、revision、tasks、questions、requests、usage、artifact_id、result 和 retryable_tasks。`result` 只在 completed 时返回。客户端以实际状态和 retryable_tasks 恢复，不根据前端余额猜测已受理任务是否丢失。
+执行视图的 `tool_approvals` 列出审批摘要，参数详情及决定只对当前 Workspace 的所有者和管理员开放。批准会将工具节点重新排队。直接执行前仍会复查授权、预算和幂等记录。拒绝、取消或旧代次失效均不能授权发送；已使用的审批关联实际 `tool_call_id`。
 
-幂等范围是 Workspace + 稳定业务键，内容不同返回 409。项目命令绑定主体、项目和键；相同键重放不会重复返工或回复。文档/计划 revision 冲突返回 409，客户端应保留输入并刷新修订。
+`result` 仅在完整验收后返回；二进制交付用 `artifact_id` 下载。声明 verification 的候选保持 running/pending，PASS 证据落库后才可接受。FAIL/INCONCLUSIVE 保留候选及证据；UNKNOWN 不自动重放。waive 只能得到 partial/waived。工作项的 `requires_independent_review` 来自冻结策略，不能通过改变当前策略回写历史。
 
-[共享浏览器客户端实现](../src/orchpact/static/orchpact-client.js)（公开入口 `/static/orchpact-client.js`，全局名称 `OrchpactClient`） 负责路径、会话、错误和恢复。`receipt()` 返回供应商回执部分；HTTP 原始响应另有 request 台账。产品可使用独立薄封装传入 app ID。工作空间组件将当前空间放入请求头，异步页面仍需自己的切换/离开保护。
+回执、`accounting`、`tool_invocations`、`verification_evidence`、`crew_runs` 和 `agent_steps` 与执行采用相同的 Workspace 授权。未知用量保持未知，账务核定不等于交付验收。证据绑定产物 ID/SHA-256/generation、契约摘要、验证器版本和 tool_call_id。工具参数和供应商原文不加入公开步骤列表。
 
-## 签名与隔离
+## 子应用功能移除与历史兼容
 
-Ed25519 签名算法与 canonical bytes 在 `application_signing.py`；wire format 标记与 API 路径版本是不同概念。签名包含方法、完整原始路径及 query、Host、body、幂等键、时间和 nonce。用户委托还绑定个人会话及 Workspace。服务端检查 audience、应用、成员资格、当前资源、撤销和有效期。
+已删除子应用绑定创建、公钥/签名认证、网关实现、产品域名及前端托管。新 CLI 不再接受 `--application` 或网关密钥参数，管理台没有应用绑定或公钥管理页。携带旧 `X-Orchpact-*` 签名头的请求明确拒绝，不能回退成普通会话。原 `products/frontends` 非空配置会阻止启动并要求先移出，不会悄悄暴露产品页面。
 
-管理员 `POST /apps/{app}/keys` 仅登记公钥。`user_session=true` 由实际登录用户付款；固定预算密钥绑定明确账号和空间。每应用使用独立密钥对，不把平台管理员凭据交给产品。
+旧 `/apps/{id}` 的执行、安装及文档接口作为兼容适配保留但不进入公开 OpenAPI；旧 `/organization-packages` 仍标记 deprecated。它们不是新的推荐接入方式，既有签名要求不会因移除签名网关被解除。旧受保护范围的历史应由有权限的管理员查看或导出。
 
-网关拒绝浏览器自带 Bearer/签名身份头，只开放明确的方法/路径清单。管理接口不能通过产品域名访问。
-
-## 存储部署
-
-Orchpact 使用 PostgreSQL，产品通过网关签名和 Workspace scope 调用平台，页面不接触数据库凭据。消费应用无需增加数据库驱动或直连数据库；集成测试使用隔离 PostgreSQL，参见 [POSTGRESQL.md](POSTGRESQL.md)。
-
-
-### 请求账务与冻结验收元数据
-
-run 的每个 request 增加 `accounting`：`state` 为 `held`、`settled` 或 `untracked`，`reserved_points` 与 `settled_points` 为内部积分，可为 null。无记录或金额未知不能按 0 处理；这不是供应商币种金额。`credits.status=missing_usage` 说明用量缺失，即使人工核定费用后也可能保留；扣账是否完成以 accounting 为准。`status=unknown` 描述调用结果，不会因账务核定自动变为完成。
-
-每个 task 的 `requires_independent_review` 来自创建时冻结的策略，用于解释该任务的验收要求。客户端展示这些字段不会赋予新的权限，服务端继续执行现有授权和验收检查。
-
-
-## 工作流来源与定义导出
-
-run 的 workflow 元数据保存定义 ID、作者版本、目录修订、SHA-256、应用绑定修订与本次模型 bindings。查询可解释一次执行使用了什么，不从当前目录头推测历史配置。
-
-`GET /apps/{app}/definition` 导出应用固定引用的作者定义，不包含本地绑定、运行记录或凭据。工作流目录管理、全局应用改绑和安装预览保持管理域名范围，不扩展产品网关白名单。消费应用继续使用自己的签名、公钥和运行路径，不能访问其他应用。
-
-## Agent 执行步骤
-
-run 查询结果的 `agent_steps` 列出当前项目的步骤元数据：工作项、attempt、序号、model/tool 类型、名称、started/completed/failed/unknown 状态及时间。权限与 run 相同；工具参数和观察正文不包含在该列表中。供应商费用仍从 requests.accounting 读取。设计见 [执行边界](EXECUTION_BOUNDARY.md)。
-
-## 团队执行元数据
-
-run 的 `crew_runs` 返回每次 Crew 启动的 id、unit_id、task_id、attempt_id、status、时间和 roster。roster 包含参与岗位 key、实际 Agent ID、名称、角色、本次模型绑定和能力，不包含提示词或凭据。`agent_steps` 的 crew_run_id、member_key、runtime_agent_id 关联实际团队及岗位。
-
-组织创建／编辑 API 的 crew 字段接受本实例模型标识；可移植工作流使用 model 槽位。省略 crew 的组织编辑保留原声明，显式 null 才清除。查询和编辑继续执行 Workspace 权限，团队声明变更不回写已受理工作的名单。参见 [团队设计](TEAM_EXECUTION.md)。
+`0004_direct_workflows` 只新增 Workspace 工作流安装索引。历史应用表及外键继续作为内部存储范围存在，旧运行、文件、回执、账务和审计不删除、不改写；这些内部记录不要求用户创建子应用。迁移由现有持锁、先备份的执行器运行。数据库与配套文件仍须成对备份恢复。

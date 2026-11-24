@@ -13,6 +13,12 @@
   },
   {
     "section": "开始使用",
+    "slug": "examples",
+    "title": "工作流示例与交付验证",
+    "source": "examples/README.md"
+  },
+  {
+    "section": "开始使用",
     "slug": "architecture",
     "title": "架构与边界",
     "source": "docs/ARCHITECTURE.md"
@@ -32,13 +38,13 @@
   {
     "section": "定义与执行",
     "slug": "workflows",
-    "title": "工作流、应用与安装",
+    "title": "工作流定义与空间安装",
     "source": "docs/WORKFLOWS.md"
   },
   {
     "section": "定义与执行",
     "slug": "applications",
-    "title": "API 与应用接入",
+    "title": "直接运行工作流 API",
     "source": "docs/APPLICATIONS.md"
   },
   {
@@ -50,7 +56,7 @@
   {
     "section": "定义与执行",
     "slug": "providers",
-    "title": "模型资源与定价",
+    "title": "模型、工具与定价",
     "source": "docs/PROVIDERS.md"
   },
   {

@@ -4,5 +4,5 @@
   "url": "https://orchpact.github.io",
   "source_repository": "https://github.com/orchpact/orchpact",
   "website_repository": "https://github.com/orchpact/orchpact.github.io",
-  "description": "开源、可自托管的组织协作工作流引擎。可移植声明、CrewAI 团队执行、交付契约与持久化事实。"
+  "description": "开源、可自托管的契约驱动 Agent 工作流服务。Workspace 直接执行、CrewAI 团队协作与可验证交付。"
 }
