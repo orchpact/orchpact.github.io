@@ -2,6 +2,10 @@
 
 Orchpact 是可自托管的声明式工作流执行服务。定义描述团队、岗位、阶段依赖、资源需求、交付和验收，CrewAI 执行团队内部协作。定义不依附某个消费应用；多个使用方可以引用同一资产与修订，同时保留各自的接入身份和执行边界。
 
+## 第一次制作工作流
+
+从[工单摘要教程](/docs/tutorials/first-workflow/)开始，用模板填表创建定义，再登记、安装并运行。要查看多角色交接和独立审校，请读[多角色与多步骤协作](/docs/tutorials/teams/)。
+
 ## 三个独立动作
 
 | 动作 | 标识与版本 | 作用 |
@@ -10,7 +14,7 @@ Orchpact 是可自托管的声明式工作流执行服务。定义描述团队�
 | 空间安装 | Workspace + workflow_id + installation revision | 固定工作流修订和本地模型/工具绑定 |
 | 发起执行 | run ID | 固定输入、付款人、定义、资源和验收快照 |
 
-发布不升级空间；显式安装升级不重写旧执行。相同 Workspace/工作流/幂等键跨升级仍回读原执行。工作流不再要求独立子应用、签名或网关。直接接口和历史兼容边界以 [直接运行工作流](APPLICATIONS.md) 为准。
+发布不升级空间；显式安装升级不重写旧执行。相同 Workspace/工作流/幂等键跨升级仍回读原执行。工作流不再要求独立子应用、签名或网关。直接接口和历史兼容边界以 [直接运行工作流](/docs/applications/) 为准。
 
 ## 声明如何成为一次团队执行
 
@@ -23,21 +27,21 @@ Orchpact 是可自托管的声明式工作流执行服务。定义描述团队�
 | `depends_on`、`outputs` | 跨团队依赖和文件契约 | 由 Orchpact 工作项图与不可变产物实现 |
 | `gate`、`repair_from`、`rules` | 审校门禁、允许返工范围与确定性检查 | 由平台检查当前产物和推进有界返工 |
 
-完整团队示例见 [department-review.json](../examples/workflows/department-review.json)。团队内部 notes 通过 CrewAI 上下文交接，跨团队依赖通过平台产物交接；团队结束只是候选输出，仍须通过交付契约和适用验收。每次实际启动创建新运行对象，工作流 JSON 不嵌入 Crew、Task、Python 回调或实例凭据。声明与实际对象的完整映射见 [执行团队设计](TEAM_EXECUTION.md)。
+完整团队示例见 [department-review.json](https://github.com/orchpact/orchpact/blob/85f1ca19969b57eaf5a391db14bc4b2c3103b59d/examples/workflows/department-review.json)。团队内部 notes 通过 CrewAI 上下文交接，跨团队依赖通过平台产物交接；团队结束只是候选输出，仍须通过交付契约和适用验收。每次实际启动创建新运行对象，工作流 JSON 不嵌入 Crew、Task、Python 回调或实例凭据。声明与实际对象的完整映射见 [执行团队设计](/docs/teams/)。
 
-通过直接运行接口新发起执行，默认要求操作声明固定 `execution_plan`。实例可显式启用实验模式，详见 [直接运行工作流](APPLICATIONS.md)。执行身份不能提交 `amend`，旧的宽泛授权也不例外。获授权用户可以调整未开始的普通工作、增加节点；声明 `gate`、`verification`、`rules` 或冻结独立验收策略的节点不能取消或改写验收描述/期望，其输入依赖及包含它们的汇总路径不能取消。已有验收依赖不能移除，可增加依赖和更严格的检查。削弱验收的变更返回 `acceptance_locked`，应发布新定义并发起新执行，不原地修改历史契约。
+通过直接运行接口新发起执行，默认要求操作声明固定 `execution_plan`。实例可显式启用实验模式，详见 [直接运行工作流](/docs/applications/)。执行身份不能提交 `amend`，旧的宽泛授权也不例外。获授权用户可以调整未开始的普通工作、增加节点；声明 `gate`、`verification`、`rules` 或冻结独立验收策略的节点不能取消或改写验收描述/期望，其输入依赖及包含它们的汇总路径不能取消。已有验收依赖不能移除，可增加依赖和更严格的检查。削弱验收的变更返回 `acceptance_locked`，应发布新定义并发起新执行，不原地修改历史契约。
 
 节点 `accepted` 只表示通过该节点声明的检查及适用验收，不自动包含其他独立审校节点的结论。需要等待审校的下游必须在 `depends_on` 中同时声明数据来源和审校门；审校读取生产者候选，消费节点等待审校完成。平台不从自然语言推断这条依赖，也不自动改变已有定义的执行图。
 
 ### 将创作策略写入定义
 
-[explicit-reference-report.json](../examples/workflows/explicit-reference-report.json) 将原始资料整理、来源选择、报告撰写声明为三个独立节点。`selection.json` 用 Schema 限制引用数量，用 `references` 检查来源 ID；成稿通过 `equals_dependency` 保留选择结果，用 `text_references` 检查正文引用闭包。每个节点的模型调用、费用、产物和失败都沿用普通运行记录。
+[explicit-reference-report.json](https://github.com/orchpact/orchpact/blob/85f1ca19969b57eaf5a391db14bc4b2c3103b59d/examples/workflows/explicit-reference-report.json) 将原始资料整理、来源选择、报告撰写声明为三个独立节点。`selection.json` 用 Schema 限制引用数量，用 `references` 检查来源 ID；成稿通过 `equals_dependency` 保留选择结果，用 `text_references` 检查正文引用闭包。每个节点的模型调用、费用、产物和失败都沿用普通运行记录。
 
 执行器及模型适配器不再根据引用规则隐式启动来源选择、不动态收窄冻结的输出 Schema、不注入报告专用提示词。通用 JSON 协议修正、文件/业务规则检查及有界错误反馈继续保留。旧定义需要选源策略时，应参考示例发布新修订并显式升级安装；旧执行、回执和已保存产物不重写。示例只演示创作步骤与引用约束，不验证资料抄录、论断是否受来源支持或事实真伪，相关保证需要独立 Verifier 或人工验收。
 
 ## 定义与模型、工具资源
 
-format 固定为 orchpact-workflow，id 是工作流资产标识，version 是作者版本；units 使用稳定 key，操作/计划使用 unit 别名。resources.models 声明能力槽位，unit、crew member、agent 和节点 staff 可通过 model 引用它。下面的示例包含单节点固定计划。跨团队审校见 [evidence-review.json](../examples/workflows/evidence-review.json)。
+format 固定为 orchpact-workflow，id 是工作流资产标识，version 是作者版本；units 使用稳定 key，操作/计划使用 unit 别名。resources.models 声明能力槽位，unit、crew member、agent 和节点 staff 可通过 model 引用它。下面的示例包含单节点固定计划。跨团队审校见 [evidence-review.json](https://github.com/orchpact/orchpact/blob/85f1ca19969b57eaf5a391db14bc4b2c3103b59d/examples/workflows/evidence-review.json)。
 
 ```json
 {"format":"orchpact-workflow","id":"shared-workflow","name":"Example","version":"1.0.0",
@@ -125,7 +129,7 @@ uv run orchpact component-expand author.json \
 
 该命令不加载 Settings、数据库、模型或工具，输出与报告必须是不同的新文件。组件可嵌套最多 4 层，每次展开最多 32 个实例；循环、摘要/版本错误、缺失/额外参数、非法引用、命名空间冲突及现有节点/大小超限均拒绝。每个组件实例的节点、unit、模型/工具与 Verifier 槽位独立命名空间化，文件输出、工具输出 Schema、依赖、返工、引用和组织 `exports` 同步改写。
 
-展开结果是普通 `orchpact-workflow`，由 `validate_definition()` 校验。独立报告保存组件摘要、实例、原始内部节点 `source_map` 和最终 SHA-256。发布后，由 Workspace 显式安装所选修订。历史执行保留原快照。详细作者格式见 [设计文档](design/tool-component-verification.md#71-组件展开器阶段-7-已实现)。
+展开结果是普通 `orchpact-workflow`，由 `validate_definition()` 校验。独立报告保存组件摘要、实例、原始内部节点 `source_map` 和最终 SHA-256。发布后，由 Workspace 显式安装所选修订。历史执行保留原快照。详细作者格式见 [设计文档](/docs/design/tool-component-verification/#71-组件展开器阶段-7-已实现)。
 
 ## 固定模板与参数表单
 

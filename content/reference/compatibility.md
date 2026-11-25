@@ -5,7 +5,7 @@ Orchpact 以可自托管服务发行，Python wheel 是安装载体，集成客�
 ## 使用者可以依赖什么
 
 - `orchpact-workflow` JSON 定义及 `contracts/` 中的 Schema：职责、模型/工具能力槽位、输入输出、计划依赖、验收与有界返工。支持受控 Tool Runtime、CrewAI 动态工具调用、确定性 `kind=tool` 节点、独立 `artifact_outputs`、二进制 `output_kind=artifact` 根输出，以及管理员可信 Verifier 和不可变验证证据。旧定义省略新字段时保持原 JSON 行为与摘要。
-- [工作流接口](WORKFLOWS.md)和[应用接入](APPLICATIONS.md)记录的 HTTP 行为；平台会话、权限、幂等键和修订冲突属于契约。管理员固定模板目录与只读预览使用 `GET /workflow-templates` 和 `POST /workflow-templates/{template_id}/preview`，预览不发布或安装。完整路由以实例管理员可访问的 `/api/v1/openapi.json` 为准，管理路由不因此向产品身份开放。
+- [工作流接口](/docs/workflows/)和[应用接入](/docs/applications/)记录的 HTTP 行为；平台会话、权限、幂等键和修订冲突属于契约。管理员固定模板目录与只读预览使用 `GET /workflow-templates` 和 `POST /workflow-templates/{template_id}/preview`，预览不发布或安装。完整路由以实例管理员可访问的 `/api/v1/openapi.json` 为准，管理路由不因此向产品身份开放。
 - `orchpact init/check/serve/workflow-check/component-expand/backup` 命令，以及 `orchpact.interfaces.client.configure` 的直接工作流登记/安装方式。`component-expand` 是离线作者工具，固定本地组件版本与摘要并输出普通工作流和独立报告，不改变发布、绑定、安装或运行时协议。
 - 独立 Docker/Compose 的实例配置方式、专用数据库与配套文件的停止备份恢复流程。
 
@@ -22,12 +22,12 @@ CrewAI 运行对象、数据库表、内部 Python 模块、管理台 DOM、未�
 
 当前行为收紧：`amend` 仅供获授权用户使用，执行身份即使持有旧授权也被拒绝；用户不能移除声明的验收检查、其输入或汇总路径，不能改写验收描述/期望或删去相关依赖。变更验收契约应发布新定义并发起新执行。`organization-packages` 标记 deprecated，但保留现有登记/更新行为；新接入使用工作流目录与 Workspace 安装。
 
-报告专用的隐式选源调用、引用集合动态 Schema 和提供者提示词已移除。引用规则与冻结 Schema 保持有效，通用有界协议修正继续执行；需要选源的作者应采用 [显式流程](../examples/workflows/explicit-reference-report.json) 并发布新修订。此项会改变旧报告流程后续执行的提示词与调用数量，不改变历史产物、回执、已保存任务/定价快照，也不自动升级应用或安装。合成传输回归不证明新旧策略的真实模型质量相当。
+报告专用的隐式选源调用、引用集合动态 Schema 和提供者提示词已移除。引用规则与冻结 Schema 保持有效，通用有界协议修正继续执行；需要选源的作者应采用 [显式流程](https://github.com/orchpact/orchpact/blob/85f1ca19969b57eaf5a391db14bc4b2c3103b59d/examples/workflows/explicit-reference-report.json) 并发布新修订。此项会改变旧报告流程后续执行的提示词与调用数量，不改变历史产物、回执、已保存任务/定价快照，也不自动升级应用或安装。合成传输回归不证明新旧策略的真实模型质量相当。
 
 1. 1.0 前允许在次版本中调整公开接口，但必须在发行说明列出不兼容项和适配步骤；补丁版本只做兼容修复。候选验证期间如有代码变化，重新生成候选并重跑受影响检查。
 2. 定义的作者 `version`、服务的包版本、目录的单调 `revision` 是独立标识。空间安装固定一个目录修订，升级需要显式确认。
 3. 已发布目录修订与已受理执行的定义、模型/定价、工具绑定、付款人和验收快照不可原地改写。配置升级不回写历史；无工具旧定义不回填 `tools:{}`，摘要保持不变。
 4. 服务升级、工作流发布和空间安装升级分别执行。迁移前停止接单、等待任务结束并完整备份。回滚前评估新写入的数据与 Schema。
-5. 安全修复如必须收紧原先允许的行为，会说明影响范围与替代方式。漏洞报告渠道见 [SECURITY.md](../SECURITY.md)。
+5. 安全修复如必须收紧原先允许的行为，会说明影响范围与替代方式。漏洞报告渠道见 [SECURITY.md](/docs/security/)。
 
 当前只验证一个主进程、一个 PostgreSQL 数据库和一份配套文件目录。PostgreSQL 18 是本项目验证基线；其他版本、反向代理、公网 TLS 和真实模型质量需要目标环境独立验收。

@@ -17,4 +17,4 @@
 
 实例管理凭据使用 `ORCHPACT_API_TOKEN`，数据库使用 `ORCHPACT_DATABASE_URL`。同一配置项先读取进程环境，再读取实例 `.env`。管理凭据与数据库 URL 不注入全局 dotenv 状态；供应商凭据只由服务端解析。
 
-应用网关使用 `ORCHPACT_UPSTREAM` 指定服务地址。私钥保存在应用服务器，浏览器不能提供签名身份或管理凭据。签名字节定义见 `application_signing.py`，应用接入见 [应用协议](APPLICATIONS.md)。
+当前接入使用平台会话与直接工作流 API。历史网关和签名的迁移边界见[应用协议](/docs/applications/#子应用功能移除与历史兼容)。

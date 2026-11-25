@@ -7,6 +7,28 @@
  }
  if(typeof module==='object'&&module.exports){module.exports={rankDocuments};return;}
  const doc=root.document;if(!doc)return;
+ const mobilePanels=[...doc.querySelectorAll('.mobile-controls details')];
+ for(const panel of mobilePanels){
+  panel.addEventListener('toggle',()=>{
+   if(panel.open)for(const other of mobilePanels)if(other!==panel)other.open=false;
+  });
+ }
+ const headings=[...doc.querySelectorAll('.toc a')];
+ function markSection(){
+  for(const link of headings){
+   if(link.hash&&link.hash===root.location.hash)link.setAttribute('aria-current','location');
+   else link.removeAttribute('aria-current');
+  }
+ }
+ root.addEventListener('hashchange',markSection);
+ markSection();
+ doc.querySelector('.mobile-toc')?.addEventListener('click',event=>{
+  const link=event.target.closest('.toc a');
+  if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const panel=event.currentTarget;
+  panel.open=false;
+  panel.querySelector('summary').focus({preventScroll:true});
+ });
  for(const pre of doc.querySelectorAll('.prose pre')){
   const code=pre.querySelector('code');if(!code||!root.navigator.clipboard)continue;
   const button=doc.createElement('button');button.className='code-copy';button.type='button';button.textContent='复制代码';button.setAttribute('aria-label','复制此代码块');pre.prepend(button);
@@ -21,6 +43,9 @@
   for(const row of rows){const li=doc.createElement('li'),link=doc.createElement('a'),section=doc.createElement('small'),title=doc.createElement('strong'),excerpt=doc.createElement('span');link.href=row.url;section.textContent=row.section;title.textContent=row.title;const position=row.text.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());const start=Math.max(0,position-25);excerpt.textContent=(start?'…':'')+row.text.slice(start,start+135)+'…';link.append(section,title,excerpt);li.append(link);results.append(li);}
  }
  toggle.addEventListener('click',open);
+ dialog.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!event.isComposing){event.preventDefault();dialog.close();}
+ });
  dialog.addEventListener('close',()=>{generation++;toggle.focus();});
  doc.addEventListener('keydown',event=>{const tag=doc.activeElement?.tagName;if((event.key==='/'||((event.ctrlKey||event.metaKey)&&event.key.toLocaleLowerCase()==='k'))&&!['INPUT','TEXTAREA','SELECT'].includes(tag)&&!doc.activeElement?.isContentEditable){event.preventDefault();open();}});
  input.addEventListener('input',async()=>{

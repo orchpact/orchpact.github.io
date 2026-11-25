@@ -1,33 +1,33 @@
 # 两个独立仓库
 
-Orchpact 分为主项目和官方网站，分别使用独立 Git 历史、依赖和构建流程。
+| 仓库 | 在哪里维护 |
+| --- | --- |
+| [orchpact/orchpact](https://github.com/orchpact/orchpact) | 执行服务、管理台、CLI、机器可读契约、示例、测试和 Docker 配置。保留双语 README、贡献、安全与许可证等随代码使用的文档。 |
+| [orchpact/orchpact.github.io](https://github.com/orchpact/orchpact.github.io) | [官网](https://orchpact.github.io/)、[教程](/docs/tutorials/)、技术参考、架构设计和运维手册。 |
 
-| 仓库 | 维护内容 | 独立验证 |
-| --- | --- | --- |
-| [orchpact/orchpact](https://github.com/orchpact/orchpact) | 执行服务、管理台、CLI、接口与契约、示例、测试、Docker 和原始技术文档 | uv、PostgreSQL、Node；发布服务前运行相关回归 |
-| [orchpact/orchpact.github.io](https://github.com/orchpact/orchpact.github.io) | 官方介绍、在线文档、静态搜索、导航与 GitHub Pages 构建 | uv、Python-Markdown、Node；构建和链接检查无需数据库或模型 |
+主服务随安装包提供的 `/` 与 `/about/` 是实例介绍页。官网和文档独立构建、独立发布，静态站点无需运行 Orchpact 或访问用户实例。
 
-官网地址为 https://orchpact.github.io/ 。主服务的 `/` 与 `/about/` 保留随安装包提供的介绍页；它们不是官网部署入口，官网也不连接任何用户的管理 API。
+## 修改或新增文档
 
-## 文档的来源
+1. **教程**写在官网的 `content/tutorials/`，优先给出可复制的命令、预期结果和排错路径。
+2. **技术和运维参考**写在官网的 `content/reference/`。修改公开行为时，先在主仓库核对代码、契约和测试，再在官网更新对应页面。
+3. **机器可读契约、示例及执行代码的随附说明、贡献和安全政策**随主仓库维护。官网选取其中的少数原文，按明确提交同步。它们在 `content/navigation.json` 使用 `source` 登记，在 `source-docs.json` 留存来源和哈希。
+4. 新增页面时，在 `content/navigation.json` 指定路径、标题、分组和文件。发布在先的 URL 应继续可达；`former_source` 用于将剩余快照里的旧源码文档路径转到现有官网路由。
 
-主仓库的 docs、docker/README.md、contracts/README.md 及社区材料是技术内容的来源。官网保存明确提交的 Markdown 快照，并在 source-docs.json 记录来源仓库、提交与逐文件 SHA-256；构建只使用官网仓库内的内容，不读取相邻目录、不自动拉取 main 的最新内容。
-
-修改技术行为时先在主仓库更新文档。提交并验证后，在官网仓库执行：
+在官网仓库运行：
 
 ```sh
 uv sync --frozen
-uv run python scripts/sync_docs.py --source /absolute/path/to/orchpact
 uv run python scripts/build.py
 uv run python scripts/check.py
+uv run python -m unittest discover -s tests
+node --test tests/*.test.cjs
 ```
 
-同步程序只复制白名单内的文档。若官网已有快照被手工修改，先停止并保留该改动；不要直接覆盖。内容同步、官网构建和 Pages 发布分别可核验。官网自己的导航、介绍内容和样式在官网仓库维护。
+只有修改仍随源码维护的页面时，才用 `scripts/sync_docs.py --source /absolute/path/to/orchpact` 更新已审查、已提交的副本。架构、工作流和 API 等已经迁移的文档直接编辑官网文件，不经同步程序。
 
-## 发行边界
+## 发行与部署
 
-本仓库 [examples/README.md](../examples/README.md) 提供当前直接执行示例和无付费模型的验收演示。独立消费端示例仓库使用其固定的历史版本；子应用签名网关已从当前主项目移除，旧消费端不能假定与当前接口兼容，主项目不读取相邻工作区。
+主仓库可独立构建 Python 包或 Docker 镜像。源码推送、包发布、业务服务部署和官网部署各有独立入口。官网的 GitHub Pages 工作流只构建静态站，不连接业务服务器。
 
-源码仓库按公开白名单维护工作流引擎、契约、示例与文档。官网仓库不携带服务端实现、私钥、数据库或 Sites 托管身份。两个仓库都使用 MIT，并保留各自需要的第三方许可证说明。
-
-推送源码不代表 Python 包或容器镜像已经发布。GitHub Pages 由官网仓库自己的工作流构建；启用方式见其 README。服务部署仍需要独立配置、备份与验收，不由官网工作流执行。
+当前可运行的案例见[工作流示例](/docs/examples/)。独立消费端示例仓库使用其固定的历史版本。当前主项目走直接工作流接口，接手旧签名网关时先阅读[接口兼容说明](/docs/compatibility/)。

@@ -1,5 +1,7 @@
 # 独立自托管发行
 
+第一次安装请从[安装与登录教程](/docs/tutorials/install/)开始。本文面向实例配置、备份和恢复。
+
 此方案从 Orchpact 仓库独立构建。镜像包含工作流执行服务、管理台与 CLI，PostgreSQL 通过私有网络连接。
 
 需要 Docker Engine 与 Compose。源码目录运行：
@@ -23,7 +25,7 @@ Compose 项目名默认 orchpact-standalone。需要多个实例时用 `-p YOUR_
 
 镜像变量 ORCHPACT_IMAGE 默认为 orchpact-standalone:local，可在私有 env 文件指定唯一版本标签。发布或更新之前另行验证镜像、备份和恢复，不用同一标签覆盖生产运行版本。
 
-已有 PostgreSQL 实例升级到独立工作流目录时，启动会在取得独占锁并核验文件配对后执行 `0003_workflow_catalog`，先保存真实 pg_dump，再在事务中建表与登记。既有组织包、应用密钥、安装和历史执行不会自动转换。
+升级已有实例时，平台取得独占锁、核对数据库和文件目录配对并备份，再执行当前命名迁移。切换前先处理签名网关和固定计划的兼容变化，详见[实例升级教程](/docs/tutorials/upgrade/)与[接口兼容](/docs/compatibility/)。
 
 ## 停止备份
 
@@ -35,4 +37,4 @@ docker compose --env-file docker/.env run --rm --no-deps \
   -v /absolute/private/backups:/backup orchpact backup /backup/orchpact-stopped
 ```
 
-宿主机备份父目录需要让 UID 10001 可写。CLI 会拒绝实例仍被占用、目标已存在或位于实例内的备份。结果包含数据库 dump、配套文件和配置，不包含环境凭据；凭据另行安全保管。不要删除卷，不要用旧库覆盖正在写入的新实例。恢复步骤见 [PostgreSQL 运维](../docs/POSTGRESQL.md)。
+宿主机备份父目录需要让 UID 10001 可写。CLI 会拒绝实例仍被占用、目标已存在或位于实例内的备份。结果包含数据库 dump、配套文件和配置，不包含环境凭据；凭据另行安全保管。不要删除卷，不要用旧库覆盖正在写入的新实例。恢复步骤见 [PostgreSQL 运维](/docs/postgresql/)。

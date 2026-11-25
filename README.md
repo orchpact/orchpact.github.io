@@ -2,7 +2,7 @@
 
 项目介绍与在线文档，官网地址为 [orchpact.github.io](https://orchpact.github.io/)。服务源码在独立的 [orchpact/orchpact](https://github.com/orchpact/orchpact) 仓库。
 
-这是原生 HTML/CSS/JavaScript 静态网站，用 Python-Markdown 在构建时渲染 Markdown。页面包括项目介绍、20 个文档页面、页内目录、本地全文搜索、代码复制、来源提交链接与 404 页面。关闭 JavaScript 仍可阅读和导航。
+这是原生 HTML/CSS/JavaScript 静态网站，用 Python-Markdown 在构建时渲染 Markdown。页面包括项目介绍、教程与参考文档页面、页内目录、本地全文搜索、代码复制、来源提交链接与 404 页面。关闭 JavaScript 仍可阅读和导航。
 
 首页采用纸白、森林绿与浅草绿的架构手册设计，介绍工作流层与 CrewAI 团队执行层、发布定义/空间安装/直接执行三个步骤，以及单主进程和配套持久化模型。代码浏览器提供团队声明、安装请求、执行请求和运行记录片段。执行事件浏览器提供正常交付、审校返工和未知结果三种本地机制示意。真实可运行的示例及其前置条件见文档中的「工作流示例与交付验证」。
 
@@ -31,16 +31,19 @@ uv run python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ## 内容归属
 
-- src/index.html 和 src/assets/：官网介绍、交互与视觉。它们在本仓库独立维护。
-- content/pages/：官网自己的文档入口。
-- content/reference/：主仓库技术 Markdown 的已提交快照，不手工编辑。
-- content/navigation.json：文档分组、标题与稳定 URL。
-- source-docs.json：主仓库来源提交和逐文件 SHA-256。构建会检查快照，页面提供对应来源链接。
-- scripts/：显式文档同步、静态构建与本地链接/锚点检查。
+- `src/index.html` 和 `src/assets/`：官网介绍、交互与视觉。
+- `content/pages/`：文档总览等站内入口。
+- `content/tutorials/`：从安装到运维的操作教程，发布在 `/docs/tutorials/`。
+- `content/reference/`：架构、工作流协议、API、部署与设计原文。导航中标明 `file` 的页面直接在本仓库编辑。
+- `content/navigation.json`：分组、标题和稳定 URL。`former_source` 将历史源码链接映射到官网页面。
+- `source-docs.json`：少数随代码维护的项目政策、契约索引和示例索引的源码提交与快照哈希。构建核对这些快照，并链接其原文。
+- `scripts/`：静态构建、链接检查和剩余快照的显式同步。
 
-## 更新技术文档
+## 修改文档
 
-先在主仓库更新、验证并提交文档，再在本仓库运行：
+教程、架构、API、运维和设计页直接在本仓库修改。新增页面时在 `content/navigation.json` 加入 `file`、`slug`、`title` 和 `section`，然后运行构建及链接检查。文件里的站内链接使用明确的 `/docs/…/` 路径。涉及代码行为时，核对主仓库实现与测试，把机器可读契约和运行示例继续放在主仓库。
+
+仍随代码维护的页面用导航字段 `source` 登记，当前只有贡献、安全、契约索引和示例索引。它们更新后，从干净且已提交的源码检出导入：
 
 ```sh
 uv run python scripts/sync_docs.py --source /absolute/path/to/orchpact
@@ -48,9 +51,7 @@ uv run python scripts/build.py
 uv run python scripts/check.py
 ```
 
-主仓库必须干净，复制内容来自 HEAD 的明确 Git blob，路径受白名单约束。官网快照如果有手工修改，同步会停止并保留原内容；先在上游合并这些改动，再同步。构建和 CI 不自动下载主仓库的 main，两个仓库可分别检出和构建。
-
-新增文档时，先在 content/navigation.json 增加 source、slug、title 和 section，再显式同步。技术文档的 .md 相对链接转换为本站对应页面；示例和源码文件链接指向同一主仓库提交。搜索索引只包含公开文档，不访问用户实例。
+同步只读取上述 `source` 带入的已提交文件。已经迁到官网的原文不再同步。构建与 CI 只读取本站仓库，源码示例链接指向可核对的提交。搜索索引不访问用户实例。
 
 ## GitHub Pages
 

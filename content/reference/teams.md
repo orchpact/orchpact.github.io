@@ -51,7 +51,7 @@ Crew 是进程内的执行团队对象，不是独立部署的 CrewAI 服务。�
 
 没有固定计划、直接指向带 crew 声明的团队时，该操作作为团队工作直接执行。单岗位工作也通过一个成员的 Crew 执行。未声明团队的组织协调阶段仍可生成工作流命令提案；平台负责校验这些提案，模型不能自行修改任务图或授权。
 
-完整的两个团队交接示例见 [department-review.json](../examples/workflows/department-review.json)：分析部的分析员和撰稿员协作，独立审校团队检查当前不可变产物。可离线验证：
+完整的两个团队交接示例见 [department-review.json](https://github.com/orchpact/orchpact/blob/85f1ca19969b57eaf5a391db14bc4b2c3103b59d/examples/workflows/department-review.json)：分析部的分析员和撰稿员协作，独立审校团队检查当前不可变产物。可离线验证：
 
 ```sh
 uv run orchpact workflow-check examples/workflows/department-review.json
@@ -76,4 +76,4 @@ uv run orchpact workflow-check examples/workflows/department-review.json
 
 重启先恢复真实回执和账务。未确认的 Crew 启动标记为 unknown，工作项转为 interrupted；不自动恢复框架检查点或重放付费工具。新的明确重试创建全新的执行对象。
 
-职责矩阵和调用链见 [Orchpact 与 CrewAI 的执行边界](EXECUTION_BOUNDARY.md)。
+职责矩阵和调用链见 [Orchpact 与 CrewAI 的执行边界](/docs/execution/)。

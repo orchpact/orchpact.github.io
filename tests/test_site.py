@@ -29,6 +29,13 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(errors,[])
         self.assertGreaterEqual(counts['html_pages'],19)
 
+    def test_moved_manuals_are_edited_here_and_linked_from_upstream_snapshots(self):
+        manual=(ROOT/'dist/docs/workflows/index.html').read_text()
+        self.assertIn('orchpact.github.io/edit/main/content/reference/workflows.md',manual)
+        self.assertNotIn('orchpact/edit/main/docs/WORKFLOWS.md',manual)
+        contracts=(ROOT/'dist/docs/contracts/index.html').read_text()
+        self.assertIn('<a href="/docs/workflows/">工作流协议</a>',contracts)
+
     def test_mermaid_pages_load_local_renderer_and_preserve_source(self):
         for slug in ('architecture', 'execution'):
             html=(ROOT/'dist/docs'/slug/'index.html').read_text()

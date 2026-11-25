@@ -6,7 +6,7 @@
 
 调用快照包含模型、输入、输出契约、价格和凭据引用。调价不重算历史；配置修改不重写已创建任务。当前授权、提供者停用、预算与原付款人余额在新请求前重新检查。搜索与模型能力分开授权，模型支持 search 不代表角色可以使用。
 
-提供者 secret/secondary_secret 只写入。托管密钥文件位于实例 `var/provider-secrets`，目录 700、文件 600，以不可变引用保存旧配置；它们是敏感明文文件，必须与 PostgreSQL dump 和配套文件标识一并安全备份，参见 [PostgreSQL 运维](POSTGRESQL.md)。API、目录、审计和模型上下文不回显凭据。环境变量和 `.env` 另行备份。
+提供者 secret/secondary_secret 只写入。托管密钥文件位于实例 `var/provider-secrets`，目录 700、文件 600，以不可变引用保存旧配置；它们是敏感明文文件，必须与 PostgreSQL dump 和配套文件标识一并安全备份，参见 [PostgreSQL 运维](/docs/postgresql/)。API、目录、审计和模型上下文不回显凭据。环境变量和 `.env` 另行备份。
 
 并发配置 1–64，重启后生效，项目并发不超过总线程数。管理面允许零模型启动；实际安装/委托选择能力时缺失会失败。初始 TOML 中 `enabled="auto"` 只启用有凭据的配置。
 
@@ -37,4 +37,4 @@ Verifier 执行结果仍需通过平台语义检查：HTTP 成功、工具自报
 
 ## CrewAI 的模型与工具适配
 
-CrewAI 的 BaseLLM 桥接器通过本平台 Providers 发起每次实际模型请求，不直接读取供应商密钥或选择新的付款人。工具通过平台 BaseTool 封装访问搜索或当前依赖产物，每次执行重新检查授权。框架的 usage_metrics 不用于扣账，实际回执和请求预留才是账务依据。职责和边界见 [执行设计](EXECUTION_BOUNDARY.md)。
+CrewAI 的 BaseLLM 桥接器通过本平台 Providers 发起每次实际模型请求，不直接读取供应商密钥或选择新的付款人。工具通过平台 BaseTool 封装访问搜索或当前依赖产物，每次执行重新检查授权。框架的 usage_metrics 不用于扣账，实际回执和请求预留才是账务依据。职责和边界见 [执行设计](/docs/execution/)。

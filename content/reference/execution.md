@@ -1,6 +1,6 @@
 # Orchpact 与 CrewAI：职责边界和执行适配
 
-状态：实现与验收以本仓库代码和测试为准。本文分别定义两者的职责，再说明组合方式。工作流格式不会依赖 CrewAI 的 Python 对象。
+实现与验收以 [Orchpact 主仓库](https://github.com/orchpact/orchpact)的代码和测试为准。本文分别定义两者的职责，再说明组合方式。工作流格式不会依赖 CrewAI 的 Python 对象。
 
 ## Orchpact 的独立职责
 
@@ -20,7 +20,7 @@ CrewAI 是 Agent 执行框架，提供角色配置、模型交互、工具调用
 
 当前依赖范围为 CrewAI 1.15.41 至 1.16 之前的版本，具体版本由 `uv.lock` 固定。升级依赖需要重新运行适配契约测试。参考：[团队执行](https://docs.crewai.com/en/concepts/crews)、[自定义模型](https://docs.crewai.com/en/learn/custom-llm)、[工具](https://docs.crewai.com/en/concepts/tools)。
 
-部门／小组是可复用团队声明，每次执行创建新的 Crew 和参与岗位 Agent，实例不跨项目或重试复用。完整数据模型、参与名单、并发隔离和顺序协作示例见 [执行团队设计](TEAM_EXECUTION.md)。
+部门／小组是可复用团队声明，每次执行创建新的 Crew 和参与岗位 Agent，实例不跨项目或重试复用。完整数据模型、参与名单、并发隔离和顺序协作示例见 [执行团队设计](/docs/teams/)。
 
 ## 责任归属
 
@@ -80,7 +80,7 @@ flowchart TD
 
 契约修正反馈指出实际文件、缺失字段及允许字段，不回显字段值。声明中的提示词、审校标准和输出 Schema 必须一致，审校不能要求 Schema 禁止的字段。
 
-引用清单选择、报告重写顺序及其他领域创作策略必须声明为工作流步骤。执行器不再推断选源步骤或动态收窄输出 Schema，提供者只处理传输和通用 JSON 协议反馈。原有引用规则仍在交付校验中执行；显式选源示例见 [explicit-reference-report.json](../examples/workflows/explicit-reference-report.json)。
+引用清单选择、报告重写顺序及其他领域创作策略必须声明为工作流步骤。执行器不再推断选源步骤或动态收窄输出 Schema，提供者只处理传输和通用 JSON 协议反馈。原有引用规则仍在交付校验中执行；显式选源示例见 [explicit-reference-report.json](https://github.com/orchpact/orchpact/blob/85f1ca19969b57eaf5a391db14bc4b2c3103b59d/examples/workflows/explicit-reference-report.json)。
 
 时限和取消在行动边界检查。已经发出的网络请求可能继续返回并产生费用；平台保存真实回执，随后阻止下一次行动或产物发布。达到步骤、预算或上下文上限时明确中止，不把框架的尽力回答自动接受为成功。
 

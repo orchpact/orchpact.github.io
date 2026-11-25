@@ -51,6 +51,6 @@ uv run orchpact --root /absolute/path/to/instance backup /private/backups/releas
 - 安装本地 PostgreSQL 二进制并配置 `ORCHPACT_PG_BIN`；启动临时集群，只有私有 Unix socket，没有 TCP 监听，持久性保持开启。每个测试实例一个独立数据库，进程退出时删除本次创建的库并停止临时集群。不要以 root 运行 initdb。
 - 指定专用 `ORCHPACT_TEST_DATABASE_URL` 和匹配的 `ORCHPACT_PG_DUMP`。测试账号需要 CREATEDB、可终止自己测试库的连接；数据库名均以本次随机 `orchpact_test_` 前缀登记，只清理本次登记的库。绝不能指向生产服务器。
 
-CI 配置 PostgreSQL 18 service 和 Python 3.11–3.13。真实本地执行与尚未执行的范围分别记录在 [发行验收](RELEASE_VALIDATION.md)。
+CI 配置 PostgreSQL 18 service 和 Python 3.11–3.13。真实本地执行与尚未执行的范围分别记录在 [发行验收](/docs/validation/)。
 
 参考：[Psycopg 事务与连接生命周期](https://www.psycopg.org/psycopg3/docs/basic/transactions.html)、[PostgreSQL advisory locks](https://www.postgresql.org/docs/current/explicit-locking.html#ADVISORY-LOCKS)、[pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)、[官方容器与 PG18 数据目录](https://hub.docker.com/_/postgres)。

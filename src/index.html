@@ -33,7 +33,7 @@
       <p class="hero-category">开源、可自托管的契约驱动 Agent 工作流服务</p>
       <h1 id="hero-title">定义协作的结构，<br>守住执行的<span>边界。</span></h1>
       <p class="hero-lede">把团队、依赖和验收规则写成可复用的工作流。<br class="wide-only">在 Workspace 绑定模型与工具，直接发起执行。<br class="wide-only">CrewAI 推进团队协作，Orchpact 记录产物与验收证据。</p>
-      <div class="hero-actions"><a class="button button-primary" href="#architecture">深入系统架构 <span aria-hidden="true">↘</span></a><a class="quiet-link" href="/docs/quickstart/">开始构建工作流 <span aria-hidden="true">→</span></a></div>
+      <div class="hero-actions"><a class="button button-primary" href="#architecture">深入系统架构 <span aria-hidden="true">↘</span></a><a class="quiet-link" href="/docs/tutorials/">开始使用教程 <span aria-hidden="true">→</span></a></div>
       <div class="hero-stack"><span>MIT LICENSE</span><span>PYTHON</span><span>POSTGRESQL</span><span>CREWAI</span></div>
     </div>
     <figure class="architecture-plate" aria-labelledby="plate-caption">
@@ -126,7 +126,7 @@
     </div>
   </section>
 
-  <section class="getting-started" id="start" aria-labelledby="start-title"><div class="wrap start-layout"><div><p class="eyebrow">BUILD WITH ORCHPACT</p><h2 id="start-title">从一个定义开始，<br>把协作运行起来。</h2><p>先用合成模型响应复现通过、拒绝和返工。<br>需要调用自己的模型时，再启动实例并配置资源。</p><div class="start-actions"><a class="button button-light" href="/docs/quickstart/">阅读快速开始 <span aria-hidden="true">↗</span></a><a class="start-doc-link" href="/docs/examples/">工作流示例与交付验证 →</a></div></div><div class="start-terminal"><div><span class="mono">LOCAL / DOCKER COMPOSE</span><button class="copy-small" type="button" data-copy="start-command" data-enhance hidden>复制命令 <span aria-hidden="true">⧉</span></button></div><pre tabindex="0" aria-label="源码构建并启动本地 Docker 实例的命令"><code id="start-command">git clone https://github.com/orchpact/orchpact.git
+  <section class="getting-started" id="start" aria-labelledby="start-title"><div class="wrap start-layout"><div><p class="eyebrow">BUILD WITH ORCHPACT</p><h2 id="start-title">从一个定义开始，<br>把协作运行起来。</h2><p>先用合成模型响应复现通过、拒绝和返工。<br>需要调用自己的模型时，再启动实例并配置资源。</p><div class="start-actions"><a class="button button-light" href="/docs/tutorials/">打开教程目录 <span aria-hidden="true">↗</span></a><a class="start-doc-link" href="/docs/examples/">工作流示例与交付验证 →</a></div></div><div class="start-terminal"><div><span class="mono">LOCAL / DOCKER COMPOSE</span><button class="copy-small" type="button" data-copy="start-command" data-enhance hidden>复制命令 <span aria-hidden="true">⧉</span></button></div><pre tabindex="0" aria-label="源码构建并启动本地 Docker 实例的命令"><code id="start-command">git clone https://github.com/orchpact/orchpact.git
 cd orchpact
 python3 docker/configure.py
 docker compose --env-file docker/.env up -d --build --wait</code></pre><p>从源码构建 · 新实例默认尚未配置模型与执行额度</p></div></div></section>

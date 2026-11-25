@@ -4,89 +4,14 @@
   "committed_at": "2026-11-24T14:24:24+08:00",
   "documents": [
     {
-      "source": "docs/GETTING_STARTED.md",
-      "file": "content/reference/quickstart.md",
-      "sha256": "eed3fde48b41010ed8eab54a0df12d5e0fdec4bd58fcdd0fb76545ec603d39ce"
-    },
-    {
       "source": "examples/README.md",
       "file": "content/reference/examples.md",
       "sha256": "5e69ea75c101d6428ea0ded73d8277c69b91107387310497d1f27eb2366b70ad"
     },
     {
-      "source": "docs/ARCHITECTURE.md",
-      "file": "content/reference/architecture.md",
-      "sha256": "c4b58016f0a571272be668fbad72dc25562dcc1a72c38789fef359844029b204"
-    },
-    {
-      "source": "docs/EXECUTION_BOUNDARY.md",
-      "file": "content/reference/execution.md",
-      "sha256": "e3b828eca53dbf0870e6b51e2848e4e48c6d765d2bb3dae565706caddf09bb89"
-    },
-    {
-      "source": "docs/TEAM_EXECUTION.md",
-      "file": "content/reference/teams.md",
-      "sha256": "c794e1167e0076d77aa3e8a2fabe245308dd5fd13d605d8dfe956f6e574b7ead"
-    },
-    {
-      "source": "docs/WORKFLOWS.md",
-      "file": "content/reference/workflows.md",
-      "sha256": "03d7bf6b9d193a1d9b2535b0514074fb1369e4dd75fdd42db84952636acabe19"
-    },
-    {
-      "source": "docs/APPLICATIONS.md",
-      "file": "content/reference/applications.md",
-      "sha256": "daa769f48c78382d9cc4161243b7f22c0bdaa639dfc27f3e94306fa61d5c57f5"
-    },
-    {
-      "source": "docs/WORKSPACES.md",
-      "file": "content/reference/workspaces.md",
-      "sha256": "edc8ddad89f7ff826543e1e311f6042afd424dd1a702ef2983f4d1cefdab4ebc"
-    },
-    {
-      "source": "docs/PROVIDERS.md",
-      "file": "content/reference/providers.md",
-      "sha256": "d587210d91364df51c7137bd870754f8db274fc6c66f7d968631fc41f4f0a7f5"
-    },
-    {
-      "source": "docs/CONSOLE.md",
-      "file": "content/reference/console.md",
-      "sha256": "0455bf2e1040a6390ba1293211fdb58ee2ed78b48770d0e926a843219b1aa672"
-    },
-    {
-      "source": "docker/README.md",
-      "file": "content/reference/docker.md",
-      "sha256": "0ccb359dfae1f7cb4c235dc5249e26fe0227145c9fbd63f60e8c3b258fcd842c"
-    },
-    {
-      "source": "docs/POSTGRESQL.md",
-      "file": "content/reference/postgresql.md",
-      "sha256": "933db7db25d26e93ffcc2eaca1551ffc5a59eb05d5c3a1b128f4b7030f50d691"
-    },
-    {
-      "source": "docs/RELEASE_VALIDATION.md",
-      "file": "content/reference/validation.md",
-      "sha256": "01d8db3040af45987082040c3e82881a0474e0d865cd09af2d731815af348932"
-    },
-    {
       "source": "contracts/README.md",
       "file": "content/reference/contracts.md",
       "sha256": "8ad49b19bb9a5f612dcf5f49de1917fb5a22e4e0e81594f48307c33d653d76f9"
-    },
-    {
-      "source": "docs/COMPATIBILITY.md",
-      "file": "content/reference/compatibility.md",
-      "sha256": "e797f5d88e1f10cc9c3805384047f35d224e91936b3b3179af146973579b2ca7"
-    },
-    {
-      "source": "docs/NAMING.md",
-      "file": "content/reference/naming.md",
-      "sha256": "b0cbaa01f0f767d5d62125ef28bc2f7c871ce74f521362c1f48e97d4344e061e"
-    },
-    {
-      "source": "docs/REPOSITORIES.md",
-      "file": "content/reference/repositories.md",
-      "sha256": "a48cb29780b39d73bf3c1660184578ef89077c2ded784e0a09d7f8405e8750e7"
     },
     {
       "source": "CONTRIBUTING.md",
