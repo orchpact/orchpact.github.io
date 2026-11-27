@@ -22,27 +22,23 @@
 uv run orchpact workflow-check examples/workflows/department-review.json
 ```
 
-3. 在管理台「工作流目录」点「登记工作流」，用刚复制的整份 JSON 替换弹窗内容，点「保存」。应看到 **Department collaboration**，标识是 `department-review`。
-4. 点「预览与安装资源」，保持目标 Workspace，给 `reasoning` 选择已启用的文本模型配置 ID，保存预览并确认安装。若之前已安装相同修订及绑定，沿用原安装。
+3. 在「工作流库 → 平台目录」点「导入 JSON」，粘贴整份定义，点「在画布中打开」。核对环节后，点「校验并预览」，再点「发布工作流」。应看到 **Department collaboration**，标识是 `department-review`。
+4. 点「安装此修订」，保持目标 Workspace，给 `reasoning` 选择已启用的文本模型配置 ID，保存预览并确认安装。若之前已安装相同修订及绑定，沿用原安装。
 
 ## 第三步：运行并查看交接
 
-在这张卡点击「直接运行」，替换 JSON 后保存一次：
+在已安装画布点「发起运行」，选择操作 `calculate`。在输入区填入下面的 JSON，然后提交。
 
 ```json
 {
-  "operation": "calculate",
-  "input": {
-    "records": [
-      {"id": "source-a", "amount": 3},
-      {"id": "source-b", "amount": 5}
-    ]
-  },
-  "context": {}
+  "records": [
+    {"id": "source-a", "amount": 3},
+    {"id": "source-b", "amount": 5}
+  ]
 }
 ```
 
-进入执行详情后点击刷新，查看「实际工作与交付」。确认生产项的 `result.json` 中 `total` 为 8，来源集合含两个 ID。独立审校的 `audit.json` 应指向本次实际结果的产物 ID。项目「已完成」表示满足这份定义配置的验收条件。
+进入运行画布后，点生产节点查看 `result.json`，确认 `total` 为 8，来源集合含两个 ID。再点独立审校节点，确认 `audit.json` 指向本次实际结果的产物 ID。「已完成」表示这份定义配置的验收条件已满足。
 
 若审校发现问题，可能按定义定向返工。核对最终接受的是哪一次生成的文件。重新出稿有新产物 ID，需要从新代次重新验证。
 

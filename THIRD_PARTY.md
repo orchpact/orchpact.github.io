@@ -13,3 +13,7 @@
 ## Python-Markdown
 
 构建依赖，版本由 uv.lock 固定，遵循上游 BSD-3-Clause 许可。它不作为浏览器运行时发送。上游：https://github.com/Python-Markdown/markdown
+
+## Browser UI
+
+The React components in `frontend/src/components/ui/` are adapted from the [shadcn/ui New York registry](https://ui.shadcn.com/r/styles/new-york-v4/button.json). The [MIT license](frontend/LICENSE-shadcn.txt) accompanies the component sources. npm integrity hashes and exact versions are in `frontend/package-lock.json`. The offline browser distribution includes [dependency notices](src/assets/ui/LICENSES.txt). The [wordmark license](src/assets/LICENSE-wordmark.txt) accompanies the identity kit.

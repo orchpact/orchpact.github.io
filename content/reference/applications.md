@@ -26,10 +26,10 @@ Orchpact 的主流程不需要子应用、签名网关或产品域名。用户�
 
 ```sh
 uv run python examples/register-workflow.py examples/workflows/department-review.json \
-  --install --bindings /absolute/private/bindings.json
+  --username my-admin --install --bindings /absolute/private/bindings.json
 ```
 
-客户端从环境读取 `ORCHPACT_API_TOKEN`；`--update` 才发布新修订，`--install` 才安装，登记与安装不会发起模型调用。管理台工作流目录也提供预览安装和直接运行。
+客户端使用账号登录建立会话。提供 `--username` 或环境变量 `ORCHPACT_USERNAME`；密码只通过终端隐藏输入；`--update` 才发布新修订，`--install` 才安装，登记与安装不会发起模型调用。管理台工作流目录也提供预览安装和直接运行。
 
 ## 查询与控制
 

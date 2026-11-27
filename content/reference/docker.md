@@ -13,7 +13,7 @@ docker compose --env-file docker/.env config --quiet
 docker compose --env-file docker/.env up -d --build --wait
 ```
 
-configure.py 以 600 权限创建不同的管理员、数据库应用角色与数据库初始化密码，不显示值，也不覆盖已有文件。不要提交 docker/.env。管理凭据 ORCHPACT_API_TOKEN 位于该本地私有文件；由操作者自行读取并在 /admin/ 登录，不复制到网页或日志。镜像默认以 UID/GID 10001 运行。
+configure.py 以 600 权限创建不同的数据库应用角色密码和数据库初始化密码，不显示值，也不覆盖已有文件。不要提交 docker/.env。启动后使用已创建的账号及密码登录，首次创建步骤见 [安装与登录](/docs/tutorials/install/)。镜像默认以 UID/GID 10001 运行。
 
 服务仅发布到 127.0.0.1，端口默认 8780。PostgreSQL 18 没有宿主机端口，只接入内部数据库网络；Orchpact 另有出站网络用于配置的供应商。bootstrap postgres 账号只用于新卷初始化，Orchpact 使用无超级用户/CREATEDB/CREATEROLE/REPLICATION 权限的专用角色。
 

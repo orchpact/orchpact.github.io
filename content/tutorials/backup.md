@@ -128,7 +128,7 @@ docker compose --env-file "$restore_env" -p "$restore_project" ps
 ## 第五步：验证恢复结果
 
 1. 在浏览器地址栏打开 `http://127.0.0.1:8788/readyz`，确认状态为 `ready`。
-2. 用备份中对应的管理凭据登录恢复实例。确认账号、空间、目录修订与安装版本符合备份时记录。
+2. 用备份中原管理员的账号与密码登录恢复实例。确认账号、空间、目录修订与安装版本符合备份时记录。
 3. 打开之前记下的 run，核对状态、付款人、调用记录和已验收结果。下载产物，对照备份前保存的文件。将两个文件分别命名为 `before.json` 和 `restored.json` 后，macOS 可用 `shasum -a 256 before.json restored.json`，Linux/WSL 可用 `sha256sum before.json restored.json`。文件类型不限，文件名换成实际名称。两行摘要应相同。
 4. 不通过重新调用供应商来验收历史。用只读核验检查旧产物、回执和权限。
 5. 记录本次备份时间、源码、镜像和结果，再停止恢复演练项目：

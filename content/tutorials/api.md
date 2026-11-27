@@ -10,9 +10,9 @@
 | 工作流标识 | `ticket-summary` |
 | 操作 | `generate` |
 | Workspace | 脚本先读当前账号的默认空间，也可输入已授权的空间 ID |
-| 凭据 | 本地试用使用管理员 Token；多人或应用集成使用受权个人会话 |
+| 凭据 | 使用有目标 Workspace 权限的账号和密码登录 |
 
-管理员 Token 不放进网页、命令参数或仓库。下面脚本在终端用隐藏输入读取。它只连接脚本中配置的本机地址。自己的远程实例应使用正确的 HTTPS 地址。
+下面脚本在终端用隐藏输入读取密码，登录后通过会话 Cookie 调用 API。它只连接脚本中配置的本机地址。自己的远程实例应使用正确的 HTTPS 地址。
 
 ## 第二步：保存脚本并运行
 
@@ -20,20 +20,21 @@
 
 ```python
 import getpass
+from http.cookiejar import CookieJar
 import json
 import time
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener, HTTPCookieProcessor
 
 BASE = "http://127.0.0.1:8780/api/v1"
 WORKFLOW = "ticket-summary"
-token = getpass.getpass("本机 ORCHPACT_API_TOKEN: ").strip()
+client = build_opener(HTTPCookieProcessor(CookieJar()))
 workspace = ""
 key = input("本次请求标识 [tutorial-ticket-001]: ").strip() or "tutorial-ticket-001"
 
 def request(method, path, value=None, idempotency_key=None):
-    headers = {"Authorization": "Bearer " + token}
+    headers = {}
     if workspace:
         headers["X-Workspace-Id"] = workspace
     if idempotency_key:
@@ -43,11 +44,15 @@ def request(method, path, value=None, idempotency_key=None):
         headers["Content-Type"] = "application/json"
         body = json.dumps(value, ensure_ascii=False).encode()
     try:
-        with urlopen(Request(BASE + path, data=body, headers=headers, method=method), timeout=30) as response:
+        with client.open(Request(BASE + path, data=body, headers=headers, method=method), timeout=30) as response:
             return response.read()
     except HTTPError as error:
         raise SystemExit(f"HTTP {error.code}，请检查当前实例、空间和接口返回状态") from None
 
+request("POST", "/auth/login", {
+    "username": input("账号：").strip(),
+    "password": getpass.getpass("密码："),
+})
 me = json.loads(request("GET", "/auth/me"))
 for space in me["workspaces"]:
     print(space["name"], space["id"])

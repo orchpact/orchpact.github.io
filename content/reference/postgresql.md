@@ -10,7 +10,7 @@ Orchpact 使用 PostgreSQL 保存业务状态、账务和审计，使用配套�
 createuser --pwprompt orchpact
 createdb --owner=orchpact orchpact
 uv run orchpact --root /absolute/path/to/orchpact-instance init
-# 编辑该实例 .env，设置真实连接和随机管理凭据；不要提交或打印凭据
+# 编辑该实例 .env，设置真实数据库连接；不要提交或打印凭据
 uv run orchpact --root /absolute/path/to/orchpact-instance check
 uv run orchpact --root /absolute/path/to/orchpact-instance serve
 ```

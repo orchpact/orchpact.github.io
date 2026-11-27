@@ -1,0 +1,3 @@
+# Preserve the bytes verified by the frontend build, including upstream notices.
+src/assets/ui/site.js -text -whitespace
+src/assets/ui/LICENSES.txt -text -whitespace

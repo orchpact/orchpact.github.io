@@ -5,7 +5,7 @@
 | [orchpact/orchpact](https://github.com/orchpact/orchpact) | 执行服务、管理台、CLI、机器可读契约、示例、测试和 Docker 配置。保留双语 README、贡献、安全与许可证等随代码使用的文档。 |
 | [orchpact/orchpact.github.io](https://github.com/orchpact/orchpact.github.io) | [官网](https://orchpact.github.io/)、[教程](/docs/tutorials/)、技术参考、架构设计和运维手册。 |
 
-主服务随安装包提供的 `/` 与 `/about/` 是实例介绍页。官网和文档独立构建、独立发布，静态站点无需运行 Orchpact 或访问用户实例。
+自托管实例的 `/` 进入 `/admin/` 管理入口，`/about/` 转到项目官网。官网和文档独立构建、独立发布，静态站点无需运行 Orchpact 或访问用户实例。
 
 ## 修改或新增文档
 

@@ -6,6 +6,13 @@
     "file": "content/pages/index.md"
   },
   {
+    "section": "开始使用",
+    "slug": "quickstart",
+    "title": "从安装到第一份交付",
+    "former_source": "docs/GETTING_STARTED.md",
+    "file": "content/reference/quickstart.md"
+  },
+  {
     "section": "教程",
     "slug": "tutorials",
     "title": "教程目录",
@@ -88,13 +95,6 @@
     "slug": "tutorials/components",
     "title": "13 · 编写并复用组件",
     "file": "content/tutorials/components.md"
-  },
-  {
-    "section": "开始使用",
-    "slug": "quickstart",
-    "title": "快速开始",
-    "former_source": "docs/GETTING_STARTED.md",
-    "file": "content/reference/quickstart.md"
   },
   {
     "section": "开始使用",
@@ -221,7 +221,7 @@
   {
     "section": "项目设计",
     "slug": "showcase",
-    "title": "官网与实例介绍页",
+    "title": "官网与实例入口",
     "former_source": "docs/SHOWCASE.md",
     "file": "content/reference/showcase.md"
   },

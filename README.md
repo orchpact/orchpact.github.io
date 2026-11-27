@@ -2,19 +2,15 @@
 
 项目介绍与在线文档，官网地址为 [orchpact.github.io](https://orchpact.github.io/)。服务源码在独立的 [orchpact/orchpact](https://github.com/orchpact/orchpact) 仓库。
 
-这是原生 HTML/CSS/JavaScript 静态网站，用 Python-Markdown 在构建时渲染 Markdown。页面包括项目介绍、教程与参考文档页面、页内目录、本地全文搜索、代码复制、来源提交链接与 404 页面。关闭 JavaScript 仍可阅读和导航。
+首页展示工作流如何分支、协作和验收交付。Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。交互控件由 React 与 shadcn/ui 构建。示例中的运行事件来自本地演示数据。
 
-首页采用纸白、森林绿与浅草绿的架构手册设计，介绍工作流层与 CrewAI 团队执行层、发布定义/空间安装/直接执行三个步骤，以及单主进程和配套持久化模型。代码浏览器提供团队声明、安装请求、执行请求和运行记录片段。执行事件浏览器提供正常交付、审校返工和未知结果三种本地机制示意。真实可运行的示例及其前置条件见文档中的「工作流示例与交付验证」。
+官网和文档遵循[视觉规范](design/identity/README.md)。靛蓝用于品牌与主操作，荧光黄标记示例中最终验收的交付。明暗主题、字标、图标和分享图均来自本站仓库。
 
-首页交互以原生按钮、键盘与渐进增强实现；禁用脚本仍保留架构、契约和恢复说明，手机导航使用原生 details。尊重减少动态效果设置。`tests/runtime.test.cjs` 检查演示中的验收身份、返工代次、未知结果预留与不重放语义，演示不是实际执行记录。
-
-文档中的 Mermaid 代码块在浏览器中渲染为流程图，采用与本站配色一致的 SVG，窄屏可在图内横向滚动。原始代码保留在“查看 Mermaid 源码”中，可展开复制；关闭 JavaScript 或渲染失败时仍显示源码。只有含图表的页面加载本地固定版本的 Mermaid，无 CDN 请求。资源版本、许可与更新步骤见 [THIRD_PARTY.md](THIRD_PARTY.md)。
-
-品牌图形使用两条相互咬合的流程轨道组成 O 形契环。`src/assets/orchpact-logo.svg` 为已转曲的横向字标，`src/assets/mark.svg` 为圆角方形 icon，`src/assets/orchpact-avatar.png` 为 1024×1024 头像；与主仓库公开品牌素材保持一致，不依赖远程字体或相邻目录。
+文档提供本地搜索、代码复制和 Mermaid 图。包含图表的页面从本站加载固定版本的渲染器，源码保留在正文中。[第三方资源](THIRD_PARTY.md)
 
 ## 本地构建
 
-要求 Python 3.11–3.13 和 uv；JavaScript 检查使用 Node。
+文档构建使用 Python 3.11–3.13 和 uv。编辑交互界面时使用 Node 22.13 或更高版本和 npm。
 
 ```sh
 git clone git@github.com:orchpact/orchpact.github.io.git
@@ -28,6 +24,20 @@ uv run python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
 打开 http://127.0.0.1:8000/ ，文档在 /docs/。dist 是生成物，不提交；构建会拒绝覆盖一个没有本项目生成标识的既有 dist 目录。
+
+### 修改界面与品牌
+
+React 入口位于 `frontend/src/site.jsx`，shadcn/ui 组件位于 `frontend/src/components/ui/`。修改后在仓库根目录执行以下命令，再运行上面的文档构建。纯文档修改可直接使用已有浏览器资源。
+
+```sh
+npm ci --prefix frontend
+npm run --prefix frontend build
+npm run --prefix frontend check
+python3 design/identity/validate.py
+python3 scripts/sync_identity.py --check
+```
+
+修改品牌套件后，先运行 `python3 scripts/sync_identity.py` 同步资源，再运行检查。
 
 ## 内容归属
 

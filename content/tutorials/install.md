@@ -5,7 +5,7 @@
 ## 第一步：安装工具并确认能用
 
 1. macOS、Windows 安装并打开 [Docker Desktop](https://docs.docker.com/get-docker/)。Windows 可以使用 [WSL 2 后端](https://docs.docker.com/desktop/features/wsl/)。Linux 安装 Docker Engine 和 Compose 插件。
-2. 安装 [Git](https://git-scm.com/install/) 和 [Python 3](https://www.python.org/downloads/)。本教程里 Python 负责生成配置，Orchpact 在容器里运行。
+2. 安装 [Git](https://git-scm.com/install/) 和 [Python 3](https://www.python.org/downloads/)。Python 用于运行启动脚本，Orchpact 在容器里运行。
 3. 打开终端（Windows 可用 PowerShell），逐条运行：
 
 ```sh
@@ -17,36 +17,19 @@ python3 --version
 
 Windows 若找不到 `python3`，试 `py -3 --version`。如果 `docker info` 显示无法连接，等 Docker Desktop 启动，或检查 Linux 上的 Docker 服务及当前用户权限。
 
-## 第二步：下载、生成配置、启动
+## 启动并登录
 
-在终端进入你用来放项目的目录，然后逐条运行：
+在终端逐行执行：
 
 ```sh
 git clone https://github.com/orchpact/orchpact.git
 cd orchpact
-python3 docker/configure.py
+python3 docker/start.py
 ```
 
-使用 Windows Python 启动器时，把第三条换成 `py -3 docker/configure.py`。成功会出现「本地 Compose 配置已创建」。如果提示文件已存在，保留原 `docker/.env`。这个文件里有当前实例的管理员凭据和数据库密码。
+Windows 可将最后一行换成 `py -3 docker/start.py`。首次启动时，在终端为默认账号 `admin` 设置至少 12 个字符的密码。等待脚本显示启动完成，打开它给出的地址并登录。
 
-从现在起，Compose 命令都在包含 `compose.yaml` 的目录执行。
-
-```sh
-docker compose --env-file docker/.env config --quiet
-docker compose --env-file docker/.env up -d --build --wait
-docker compose --env-file docker/.env ps
-```
-
-第一条成功时没有输出。第一次构建需要联网获取基础镜像和依赖。等第二条退出后看第三条，`orchpact` 和 `postgres` 应都显示 `healthy`。
-
-## 第三步：打开管理台
-
-1. 用文本编辑器打开本项目的 `docker/.env`。文件夹隐藏点文件时，直接在编辑器中打开该路径。
-2. 找到 `ORCHPACT_API_TOKEN=`，复制等号后面的值。
-3. 在自己的浏览器地址栏输入 `http://127.0.0.1:8780/admin/`。在 **API Token** 框粘贴该值，点「验证并进入」。看到「工作总览」就说明登录成功。
-4. 也可在地址栏打开 `http://127.0.0.1:8780/readyz`，应返回 `{"status":"ready"}`。这个检查无需登录。
-
-管理凭据只用于自己实例的登录。保持 `docker/.env` 私有，备份时还需保留数据库和文件卷。
+脚本生成 `docker/.env` 中的数据库连接配置。重复运行时会沿用此文件和已有管理员。安装成功后，从[入门教程的模型步骤](/docs/quickstart/)继续运行履约示例。
 
 ## 怎么停机或再次打开
 
@@ -67,11 +50,11 @@ docker compose --env-file docker/.env up -d --wait
 | Compose 找不到配置 | 运行 `cd orchpact`，确认目录内有 `compose.yaml`，并生成 `docker/.env` |
 | 8780 端口被占用 | 将 `docker/.env` 的 `ORCHPACT_PORT` 改为 `8781`，重跑启动命令，浏览器同样使用 8781 |
 | 容器未健康 | 运行下面的日志命令，寻找最先出现的错误。下载超时先检查 Docker 网络 |
-| Token 无效 | 核对浏览器访问的端口和本次 `docker/.env` 是否匹配，复制凭据时去掉字段名及多余空格 |
+| 登录失败 | 确认访问的是本次终端显示的地址，使用首次初始化的账号与密码 |
 
 ```sh
 docker compose --env-file docker/.env ps
 docker compose --env-file docker/.env logs --tail=80 orchpact postgres
 ```
 
-下一步：[接入模型与分配积分](/docs/tutorials/models/)。有源码开发或独立数据库需求时，参考[快速开始](/docs/quickstart/)和[PostgreSQL 参考](/docs/postgresql/)。
+有源码开发或独立数据库需求时，参考[PostgreSQL 参考](/docs/postgresql/)。

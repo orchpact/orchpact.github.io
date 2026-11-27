@@ -25,8 +25,6 @@ Orchpact 会向你配置的完整工具地址发送 POST。业务参数在请求
   "adapter": "http",
   "base_url": "https://tools.example.com/sandbox/ticket-lookup",
   "model": "",
-  "key_env": "",
-  "secondary_key_env": "",
   "priority": 100,
   "search": false,
   "thinking_disabled": false,
@@ -49,7 +47,7 @@ Orchpact 会向你配置的完整工具地址发送 POST。业务参数在请求
 
 ## 第三步：登记一份确定性工具工作流
 
-进入「工作流目录」→「登记工作流」，替换为完整定义：
+打开「工作流库 → 平台目录 → 导入 JSON」，粘贴下面的完整定义。
 
 ```json
 {
@@ -113,25 +111,9 @@ Orchpact 会向你配置的完整工具地址发送 POST。业务参数在请求
 }
 ```
 
-保存后选择授权的 Workspace，打开这张卡片的「预览与安装资源」。首次登记时可将预览 JSON 替换为：
+点「在画布中打开」，确认唯一的查询节点和交付文件，点「校验并预览」和「发布工作流」。选择授权的 Workspace，点「安装此修订」，将工具槽位 `lookup` 绑定到 `tool:ticket-lookup`，核对实现版本 `1.0.0`，点「预览资源」和「确认安装」。
 
-```json
-{
-  "workflow_revision": 1,
-  "bindings": {
-    "models": {},
-    "tools": {
-      "lookup": {"endpoint_ref": "tool:ticket-lookup", "implementation_version": "1.0.0"}
-    }
-  }
-}
-```
-
-若卡片上是其他修订，填那个明确值。保存预览，再保存确认。这个工作流只有工具节点，运行无需选择模型。点「直接运行」，提交：
-
-```json
-{"operation":"lookup","input":{"ticket_id":"TEST-001"},"context":{}}
-```
+在已安装画布点「发起运行」，选择操作 `lookup`，在 `ticket_id` 填 `TEST-001` 后提交。这个工作流使用确定性工具，只需绑定工具槽位。
 
 在执行详情刷新。成功应看到工具调用与 `result.json`。在测试服务日志核对实际收到的 `ticket_id` 和调用次数。
 
@@ -150,7 +132,7 @@ Orchpact 会向你配置的完整工具地址发送 POST。业务参数在请求
    主机白名单与实际地址一致，保留对测试 Workspace 的限制。接口版本和实现版本可继续用 `1.0.0`。
 
 2. 复制第三步的整份定义。把顶层 `id` 改为 `ticket-write-demo`，名称改为「测试工单写入」。在 `resources.tools.lookup` 中，将 `interface` 改为 `ticket.test_write`，`effect` 改为 `external_write`，并添加 `"requires_approval": true`。同步修改操作指令和节点描述，将含义从「查询」改为「写入测试记录」。为便于跟着练习，保留槽位名 `lookup`、操作名 `lookup` 和节点的 `kind: "tool"`。
-3. 登记并在测试空间安装。预览时把 `bindings.tools.lookup.endpoint_ref` 改为 `tool:ticket-test-write`，核对实现版本并确认。点「直接运行」，沿用这页的输入结构，把工单编号改为 `TEST-WRITE-001`。
+3. 登记并在测试空间安装。安装时把工具槽位 `lookup` 绑定到 `tool:ticket-test-write`，核对实现版本并确认。点「发起运行」，沿用这页的输入结构，把工单编号改为 `TEST-WRITE-001`。
 4. 刷新执行，从「待处理」或项目的「外部写操作审批」选「查看目标与参数」。核对提供者、实现版本和 `ticket_id`。此时服务端应该还没收到写入，平台也没有为这笔待批写入预留费用。
 5. 先做一轮「拒绝调用」，确认测试服务无写入。用 `TEST-WRITE-002` 另开一条新的测试任务，再核对并点「批准并排队」。确认测试服务仅收到这次批准对应的请求。执行前仍会复查权限与预算。
 6. 如果外部写入结果未知，保留原业务键与调用编号，查目标系统或受支持的只读对账接口。不要再批准新的等价写入来探测原结果。

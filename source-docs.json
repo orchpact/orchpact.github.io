@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/orchpact/orchpact",
-  "commit": "85f1ca19969b57eaf5a391db14bc4b2c3103b59d",
-  "committed_at": "2026-11-24T14:24:24+08:00",
+  "commit": "7f555928848881b9f592a0e3ff33ca58b8890876",
+  "committed_at": "2026-11-27T23:21:06+08:00",
   "documents": [
     {
       "source": "examples/README.md",
@@ -11,17 +11,17 @@
     {
       "source": "contracts/README.md",
       "file": "content/reference/contracts.md",
-      "sha256": "8ad49b19bb9a5f612dcf5f49de1917fb5a22e4e0e81594f48307c33d653d76f9"
+      "sha256": "bd99d6cddfc9ab1a5293d93c82438f87f9f32fca5bd84d84279aa2fa2ba35bd5"
     },
     {
       "source": "CONTRIBUTING.md",
       "file": "content/reference/contributing.md",
-      "sha256": "f3bc207e8a0ac3caab0e312a8a2e00b811ebc283fbd8c754fb21a79f3b481cf7"
+      "sha256": "3ad83f0859dbe53cbc1f74a2461482c1c96b9fd0722d88100089c9ca54a8dbd4"
     },
     {
       "source": "SECURITY.md",
       "file": "content/reference/security.md",
-      "sha256": "3b56ccba9be3e2d161c370142ff928c812c6f903bebdb072e123463eb46e49a0"
+      "sha256": "c4199d1d61d7fc1e13225422bc5782c7c19ecade3d3ca8c469516a5c14ec7fdd"
     }
   ]
 }

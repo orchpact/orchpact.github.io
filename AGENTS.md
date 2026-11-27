@@ -1,8 +1,8 @@
 # Orchpact website instructions
 
-This independent repository contains the official project and documentation site for https://orchpact.github.io/. It is static HTML/CSS/JavaScript, built with Python-Markdown; no npm, database, runtime API or model credentials are required.
+This independent repository contains the official project and documentation site for https://orchpact.github.io/. Python-Markdown publishes static pages. React and local shadcn/ui components enhance interactive controls. Rebuild the included bundles with npm when editing frontend sources. Static page generation and hosting use the checked-in assets.
 
-- Keep the existing paper/forest-green design and native JavaScript. Keep pages responsive, accessible, and useful without JavaScript.
+- Follow [the Orchpact visual identity standard](design/identity/README.md) for new or refactored public pages, documentation, search, diagrams and sharing assets. Use the semantic CSS roles and approved indigo/lime assets from the local, versioned kit. Run `python3 design/identity/validate.py` when updating it. Keep the content, links and mobile navigation usable without JavaScript. Use local shadcn/ui components for interactive React views.
 - Maintain tutorials in content/tutorials and technical reference and design pages in content/reference. When documenting behavior changes, check the orchpact/orchpact implementation, contracts and tests. Only pages with a navigation source field are upstream snapshots; do not hand-edit those files.
 - Sync the retained upstream pages only from an explicit clean source checkout. source-docs.json records that commit and the snapshot hashes. Never fetch a moving main branch during the build.
 - Run uv sync --frozen, uv run python scripts/build.py, uv run python scripts/check.py, uv run python -m unittest discover -s tests and node --check src/assets/docs.js after relevant changes.

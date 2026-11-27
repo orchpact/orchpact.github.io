@@ -15,6 +15,6 @@
 | 签名头 | `X-Orchpact-*` |
 | 浏览器客户端 | `/static/orchpact-client.js`，全局 `OrchpactClient` |
 
-实例管理凭据使用 `ORCHPACT_API_TOKEN`，数据库使用 `ORCHPACT_DATABASE_URL`。同一配置项先读取进程环境，再读取实例 `.env`。管理凭据与数据库 URL 不注入全局 dotenv 状态；供应商凭据只由服务端解析。
+数据库连接使用 `ORCHPACT_DATABASE_URL`，先读取进程环境，再读取实例 `.env`。数据库 URL 不注入全局 dotenv 状态。管理员与其他用户均通过账号登录。供应商凭据由服务端解析。
 
 当前接入使用平台会话与直接工作流 API。历史网关和签名的迁移边界见[应用协议](/docs/applications/#子应用功能移除与历史兼容)。
