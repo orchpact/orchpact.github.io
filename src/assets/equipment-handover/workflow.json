@@ -1,0 +1,532 @@
+{
+  "format": "orchpact-workflow",
+  "id": "equipment-handover",
+  "name": "仓储环境监控设备交付",
+  "version": "1.0.0",
+  "description": "固定模板生成 12 份 Word 文档，由验收人复核交付包。",
+  "resources": {
+    "tools": {
+      "inventory": {
+        "interface": "handover.inventory",
+        "version": "1.0.0",
+        "description": "核对设备台账与范围",
+        "effect": "read",
+        "retry_policy": "never",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "source_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "source_id"
+          ],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "files": {
+              "type": "object",
+              "properties": {
+                "inventory.json": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "PASS",
+                        "FAIL"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "maxLength": 600
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "inventory.json"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "files"
+          ],
+          "additionalProperties": false
+        },
+        "max_output_bytes": 10000,
+        "timeout_ms": 30000
+      },
+      "commissioning": {
+        "interface": "handover.commissioning",
+        "version": "1.0.0",
+        "description": "复算调试与告警",
+        "effect": "read",
+        "retry_policy": "never",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "source_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "source_id"
+          ],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "files": {
+              "type": "object",
+              "properties": {
+                "commissioning.json": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "PASS",
+                        "FAIL"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "maxLength": 600
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "commissioning.json"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "files"
+          ],
+          "additionalProperties": false
+        },
+        "max_output_bytes": 10000,
+        "timeout_ms": 30000
+      },
+      "photos": {
+        "interface": "handover.photos",
+        "version": "1.0.0",
+        "description": "核对照片与关联",
+        "effect": "read",
+        "retry_policy": "never",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "source_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "source_id"
+          ],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "files": {
+              "type": "object",
+              "properties": {
+                "photos.json": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "PASS",
+                        "FAIL"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "maxLength": 600
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "photos.json"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "files"
+          ],
+          "additionalProperties": false
+        },
+        "max_output_bytes": 10000,
+        "timeout_ms": 30000
+      },
+      "render": {
+        "interface": "handover.render",
+        "version": "1.0.0",
+        "description": "套版生成 12 份文件并封包",
+        "effect": "create_artifact",
+        "retry_policy": "never",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "source_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "inventory": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "PASS",
+                    "FAIL"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "status",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            "commissioning": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "PASS",
+                    "FAIL"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "status",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            "photos": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "PASS",
+                    "FAIL"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "status",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "source_id",
+            "inventory",
+            "commissioning",
+            "photos"
+          ],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "artifacts": {
+              "type": "object",
+              "properties": {
+                "handover.zip": {
+                  "type": "object",
+                  "properties": {
+                    "media_type": {
+                      "type": "string"
+                    },
+                    "data_base64": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "media_type",
+                    "data_base64",
+                    "sha256"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "handover.zip"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "artifacts"
+          ],
+          "additionalProperties": false
+        },
+        "max_output_bytes": 6291456,
+        "timeout_ms": 30000,
+        "artifact_contract": {
+          "media_types": [
+            "application/zip"
+          ],
+          "max_files": 1,
+          "max_bytes": 4194304
+        }
+      }
+    }
+  },
+  "units": [
+    {
+      "key": "entry",
+      "name": "资料交付组",
+      "purpose": "固定规则查验并生成交付包"
+    },
+    {
+      "key": "approval",
+      "name": "交付验收组",
+      "purpose": "复核现场资料与交付包"
+    }
+  ],
+  "operations": {
+    "handover": {
+      "unit": "approval",
+      "instruction": "并行核验现场资料，通过后生成交付包。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "source_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_kind": "artifact",
+      "output_file": "handover.zip",
+      "artifact_output": {
+        "media_type": "application/zip",
+        "max_bytes": 4194304
+      },
+      "tool_limit": 4,
+      "execution_plan": {
+        "result_node": "render",
+        "nodes": [
+          {
+            "key": "inventory",
+            "title": "核对设备台账与范围",
+            "unit": "entry",
+            "kind": "tool",
+            "tool_ref": "inventory",
+            "description": "核对设备台账与范围",
+            "expected": "inventory.json",
+            "depends_on": [],
+            "arguments": {
+              "source_id": {
+                "$ref": "input",
+                "path": "source_id"
+              }
+            },
+            "outputs": {
+              "inventory.json": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "PASS",
+                      "FAIL"
+                    ]
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 600
+                  }
+                },
+                "required": [
+                  "status",
+                  "message"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "key": "commissioning",
+            "title": "复算调试与告警",
+            "unit": "entry",
+            "kind": "tool",
+            "tool_ref": "commissioning",
+            "description": "复算调试与告警",
+            "expected": "commissioning.json",
+            "depends_on": [],
+            "arguments": {
+              "source_id": {
+                "$ref": "input",
+                "path": "source_id"
+              }
+            },
+            "outputs": {
+              "commissioning.json": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "PASS",
+                      "FAIL"
+                    ]
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 600
+                  }
+                },
+                "required": [
+                  "status",
+                  "message"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "key": "photos",
+            "title": "核对照片与关联",
+            "unit": "entry",
+            "kind": "tool",
+            "tool_ref": "photos",
+            "description": "核对照片与关联",
+            "expected": "photos.json",
+            "depends_on": [],
+            "arguments": {
+              "source_id": {
+                "$ref": "input",
+                "path": "source_id"
+              }
+            },
+            "outputs": {
+              "photos.json": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "PASS",
+                      "FAIL"
+                    ]
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 600
+                  }
+                },
+                "required": [
+                  "status",
+                  "message"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "key": "render",
+            "title": "套版生成 12 份文件并封包",
+            "unit": "entry",
+            "kind": "tool",
+            "tool_ref": "render",
+            "description": "套版生成 12 份文件并封包",
+            "expected": "handover.zip",
+            "depends_on": [
+              "inventory",
+              "commissioning",
+              "photos"
+            ],
+            "arguments": {
+              "source_id": {
+                "$ref": "input",
+                "path": "source_id"
+              },
+              "inventory": {
+                "$ref": "json",
+                "node": "inventory",
+                "file": "inventory.json",
+                "path": ""
+              },
+              "commissioning": {
+                "$ref": "json",
+                "node": "commissioning",
+                "file": "commissioning.json",
+                "path": ""
+              },
+              "photos": {
+                "$ref": "json",
+                "node": "photos",
+                "file": "photos.json",
+                "path": ""
+              }
+            },
+            "artifact_outputs": {
+              "handover.zip": {
+                "media_type": "application/zip",
+                "max_bytes": 4194304
+              }
+            }
+          }
+        ],
+        "max_repairs": 0
+      }
+    }
+  }
+}

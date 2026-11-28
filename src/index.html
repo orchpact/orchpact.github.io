@@ -57,7 +57,7 @@
             alt=""
         /></a>
         <nav class="primary-nav" aria-label="主导航">
-          <a href="#demo">示例回放</a><a href="/docs/">文档</a>
+          <a href="#demo">交付示例</a><a href="/docs/">文档</a>
         </nav>
         <div class="header-actions">
           <div data-theme-control></div>
@@ -89,63 +89,31 @@
         <section class="replay" id="demo" aria-labelledby="demo-title">
           <header class="replay-heading">
             <div>
-              <p class="overline">示例回放</p>
-              <h2 id="demo-title">双区域版本发布评审</h2>
+              <p class="overline">企业交付示例</p>
+              <h2 id="demo-title">仓储环境监控设备交付</h2>
             </div>
           </header>
-          <div id="release-replay">
-            <details
-              class="replay-fallback"
-              name="release-review"
-              data-phase="input"
-              open
-            >
-              <summary>并行取证</summary>
-              <p>
-                订单查询 API 准备发布
-                2.8.0。接口回归、数据库兼容检查、亚太和欧洲灰度四路并行。每个区域观察
-                5% 流量 20 分钟。
-              </p>
+          <div id="handover-replay">
+            <details class="replay-fallback" name="equipment-handover" data-phase="input">
+              <summary>现场资料</summary>
+              <p>三个区域、九台设备。一份 Excel 记录设备、调试和告警数据，现场照片按设备或区域关联。</p>
+              <a href="/assets/equipment-handover/example.zip" download>下载样例与工具</a>
             </details>
-            <details
-              class="replay-fallback"
-              name="release-review"
-              data-phase="blocked"
-            >
-              <summary>发现超标</summary>
-              <p>
-                亚太 P95 为 186 ms，欧洲为 318 ms，超过 250 ms
-                上限。即使两地错误率均低于 0.5%，发布仍暂缓。
-              </p>
+            <details class="replay-fallback" name="equipment-handover" data-phase="blocked">
+              <summary>退回补测</summary>
+              <p>T-04 温度偏差为 0.80 °C，超过 0.50 °C 上限。保留检查报告，停止生成交付包。</p>
+              <a href="/assets/equipment-handover/blocked-checks.json" download>下载退回报告</a>
             </details>
-            <details
-              class="replay-fallback"
-              name="release-review"
-              data-phase="repair"
-            >
-              <summary>定向复测</summary>
-              <p>
-                只给欧洲候选实例预热缓存并复测，P95 降到 212
-                ms。接口、数据库和亚太证据仍适用，继续使用原记录。
-              </p>
-            </details>
-            <details
-              class="replay-fallback"
-              name="release-review"
-              data-phase="accepted"
-            >
-              <summary>验收交付</summary>
-              <p>
-                值班负责人核对四项有效证据，接受全量发布建议。交付包含分区放量顺序、观测阈值和回滚条件。
-              </p>
-              <a
-                href="/assets/release-review.json"
-                download="release-review.json"
-                >下载发布评审记录</a
-              >
+            <details class="replay-fallback" name="equipment-handover" data-phase="accepted" open>
+              <summary>成套交付</summary>
+              <p>复测通过后生成 12 份可编辑 Word 文档，验收人在运行画布核对并确认交付。</p>
+              <a href="/assets/equipment-handover/delivery.zip" download>下载交付包 ZIP</a>
             </details>
           </div>
-          <footer class="replay-footnote">基于合成数据的回放。</footer>
+          <footer class="replay-footnote">
+            <span>用虚构现场资料实际运行生成。</span>
+            <a href="/docs/equipment-handover/">验收标准与复现步骤</a>
+          </footer>
         </section>
       </section>
       <section class="principles" aria-labelledby="principles-title">

@@ -1,0 +1,19 @@
+{
+  "project": "WH-2026-041",
+  "template_version": "1.0.0",
+  "status": "blocked",
+  "checks": {
+    "inventory": {
+      "status": "PASS",
+      "message": "9 台设备及 3 个区域已对齐，未发现未关闭的阻断项。"
+    },
+    "commissioning": {
+      "status": "FAIL",
+      "message": "T-04温度偏差 0.80 °C，超过 0.50 °C"
+    },
+    "photos": {
+      "status": "PASS",
+      "message": "1 张照片通过格式、大小和关联核验。照片内容由验收人复核。"
+    }
+  }
+}

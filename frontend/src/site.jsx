@@ -24,7 +24,7 @@ import {
   TabsTrigger,
 } from "./components/ui";
 
-import { ReleaseReplay } from "./release-replay";
+import { HandoverReplay } from "./handover-replay";
 
 const icons = { system: Laptop, light: Sun, dark: Moon };
 const themeNames = { system: "跟随系统", light: "浅色", dark: "深色" };
@@ -402,14 +402,14 @@ function mount() {
         />,
       ),
     );
-  const replay = document.getElementById("release-replay");
+  const replay = document.getElementById("handover-replay");
   if (replay) {
     const steps = Array.from(replay.querySelectorAll("details"), (node) => ({
       id: node.dataset.phase,
       title: node.querySelector("summary").textContent,
       body: node.querySelector("p").textContent,
     }));
-    render(replay, <ReleaseReplay steps={steps} />);
+    render(replay, <HandoverReplay steps={steps} />);
     const examples = window.OrchpactExamples;
     render(
       document.getElementById("contract-explorer"),

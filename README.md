@@ -2,7 +2,7 @@
 
 项目介绍与在线文档，官网地址为 [orchpact.github.io](https://orchpact.github.io/)。服务源码在独立的 [orchpact/orchpact](https://github.com/orchpact/orchpact) 仓库。
 
-首页用「双区域版本发布评审」展示并行取证、门禁阻断、定向复测和人工验收。Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。交互控件由 React 与 shadcn/ui 构建。示例中的运行事件来自本地演示数据。
+首页的[仓储环境监控设备交付案例](https://orchpact.github.io/docs/equipment-handover/)展示现场资料核验、复测、人工验收与 12 份可下载的 Word 文件。Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。交互控件由 React 与 shadcn/ui 构建。案例使用虚构现场资料，交付文件由工作流实际生成。可复现的工具和资料在 `examples/equipment-handover/`。
 
 官网和文档遵循[视觉规范](design/identity/README.md)。靛蓝用于品牌与主操作，荧光黄标记示例中最终验收的交付。明暗主题、字标、图标和分享图均来自本站仓库。
 

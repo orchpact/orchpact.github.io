@@ -286,6 +286,10 @@ body.home-page {
 .replay-footnote {
   margin-top: 0.7rem;
   font-size: 0.79rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem 0.9rem;
+  flex-wrap: wrap;
 }
 .replay-fallback {
   border-top: 1px solid currentColor;
@@ -608,4 +612,37 @@ body.home-page {
   html {
     scroll-behavior: smooth;
   }
+}
+
+.handover-delivery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.7rem, 2vw, 1.15rem);
+  padding: 0.85rem 0.95rem;
+}
+.handover-delivery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--op-line);
+  border-radius: 0.4rem;
+  background: var(--op-surface);
+}
+.handover-total {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+}
+.handover-delivery ul {
+  margin: 0;
+  padding-inline-start: 1.15em;
+  color: var(--op-muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+.replay-footnote a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

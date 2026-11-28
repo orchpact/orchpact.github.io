@@ -1,7 +1,10 @@
+from hashlib import sha256
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('check',ROOT/'scripts/check.py');check=importlib.util.module_from_spec(spec);spec.loader.exec_module(check)
@@ -35,6 +38,27 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('orchpact/edit/main/docs/WORKFLOWS.md',manual)
         contracts=(ROOT/'dist/docs/contracts/index.html').read_text()
         self.assertIn('<a href="/docs/workflows/">工作流协议</a>',contracts)
+
+    def test_public_handover_downloads_match_the_example_and_delivery_manifest(self):
+        assets = ROOT / 'dist/assets/equipment-handover'
+        source = ROOT / 'examples/equipment-handover'
+        with ZipFile(assets / 'example.zip') as bundle:
+            files = {path.relative_to(source).as_posix() for path in source.rglob('*')
+                     if path.is_file() and '__pycache__' not in path.parts}
+            self.assertEqual(set(bundle.namelist()), files)
+            for name in files:
+                self.assertEqual(bundle.read(name), (source / name).read_bytes(), name)
+        self.assertEqual((assets / 'workflow.json').read_bytes(), (source / 'workflow.json').read_bytes())
+        blocked = json.loads((assets / 'blocked-checks.json').read_bytes())
+        self.assertEqual(blocked['status'], 'blocked')
+        self.assertIn('T-04', blocked['checks']['commissioning']['message'])
+        with ZipFile(assets / 'delivery.zip') as delivery:
+            manifest = json.loads(delivery.read('交付清单.json'))
+            names = {name for name in delivery.namelist() if name.endswith('.docx')}
+            self.assertEqual(len(names), 12)
+            self.assertTrue(names <= manifest['sha256'].keys())
+            for name, digest in manifest['sha256'].items():
+                self.assertEqual(sha256(delivery.read(name)).hexdigest(), digest, name)
 
     def test_mermaid_pages_load_local_renderer_and_preserve_source(self):
         for slug in ('architecture', 'execution'):

@@ -98,6 +98,12 @@
   },
   {
     "section": "开始使用",
+    "slug": "equipment-handover",
+    "title": "设备交付实战示例",
+    "file": "content/reference/equipment-handover.md"
+  },
+  {
+    "section": "开始使用",
     "slug": "examples",
     "title": "工作流示例与交付验证",
     "source": "examples/README.md"
