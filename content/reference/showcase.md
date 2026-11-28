@@ -1,6 +1,6 @@
 # 官网与实例入口
 
-[项目官网](https://orchpact.github.io/)介绍声明式工作流、CrewAI 团队执行和治理边界，项目教程和技术参考通过[文档](/docs/)发布。官网的源码和 GitHub Pages 构建由独立的[官网仓库](https://github.com/orchpact/orchpact.github.io)维护。
+[项目官网](https://orchpact.github.io/)展示工作流画布、双区域版本发布评审回放、CrewAI 团队执行和验收，项目教程和技术参考通过[文档](/docs/)发布。官网的源码和 GitHub Pages 构建由独立的[官网仓库](https://github.com/orchpact/orchpact.github.io)维护。
 
 自托管实例的根路径 `/` 进入 `/admin/`。同一张登录页用于管理员和普通账号，登录后按账号权限打开工作台。登录页提供官网、文档和 GitHub 链接。原来的 `/about` 与 `/about/` 会转到官网。
 

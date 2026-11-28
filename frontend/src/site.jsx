@@ -1,11 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ArrowDownToLine,
   Check,
   Clipboard,
   CornerDownLeft,
-  GitBranch,
   Laptop,
   Moon,
   Search,
@@ -25,6 +23,8 @@ import {
   TabsList,
   TabsTrigger,
 } from "./components/ui";
+
+import { ReleaseReplay } from "./release-replay";
 
 const icons = { system: Laptop, light: Sun, dark: Moon };
 const themeNames = { system: "跟随系统", light: "浅色", dark: "深色" };
@@ -89,101 +89,6 @@ function CopyCode({ read }) {
   );
 }
 
-const phaseFacts = {
-  input: {
-    status: "已接收订单",
-    stat: "8",
-    unit: "笔订单",
-    step: "输入汇总",
-    tone: "info",
-  },
-  repair: {
-    status: "库存校验退回",
-    stat: "O4",
-    unit: "待调整订单",
-    step: "校验反馈",
-    tone: "warning",
-  },
-  accepted: {
-    status: "交付已验收",
-    stat: "17",
-    unit: "批发货",
-    step: "发运计划",
-    tone: "accepted",
-  },
-};
-function Manifest({ phase }) {
-  const { stat, unit, status, step, tone } = phaseFacts[phase];
-  return (
-    <div className="manifest">
-      <div className="manifest-top">
-        <span>订单路由</span>
-        <span>3 仓 / 8 单</span>
-      </div>
-      <div className="manifest-chart">
-        <div className="warehouse-stack" aria-label="输入仓库">
-          <span>
-            <i>E</i>东仓
-          </span>
-          <span>
-            <i>N</i>北仓
-          </span>
-          <span>
-            <i>S</i>南仓
-          </span>
-        </div>
-        <svg
-          className="route-lines"
-          viewBox="0 0 110 110"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path d="M0 12H30Q40 12 47 23L58 44Q64 55 76 55H110M0 55H110M0 98H30Q40 98 47 87L58 66Q64 55 76 55" />
-          <circle cx="77" cy="55" r="3.5" />
-        </svg>
-        <div className="manifest-result">
-          <small>{step}</small>
-          <strong>{stat}</strong>
-          <span>{unit}</span>
-        </div>
-      </div>
-      <div className="manifest-base">
-        <span className={`outcome outcome-${tone}`}>
-          {phase === "accepted" ? (
-            <Check size={14} aria-hidden="true" />
-          ) : (
-            <GitBranch size={14} aria-hidden="true" />
-          )}
-          {status}
-        </span>
-        {phase === "accepted" && (
-          <a href="/assets/fulfillment-release.json" download="release.json">
-            <ArrowDownToLine size={15} aria-hidden="true" /> release.json
-          </a>
-        )}
-      </div>
-    </div>
-  );
-}
-function Replay({ steps }) {
-  return (
-    <Tabs className="replay-tabs" defaultValue="accepted">
-      <TabsList aria-label="选择订单回放阶段">
-        {steps.map(({ id, title }) => (
-          <TabsTrigger key={id} value={id}>
-            {title}
-          </TabsTrigger>
-        ))}
-      </TabsList>
-      {steps.map(({ id, body }) => (
-        <TabsContent key={id} value={id}>
-          <Manifest phase={id} />
-          <p className="replay-body">{body}</p>
-        </TabsContent>
-      ))}
-    </Tabs>
-  );
-}
 function ContractExplorer({ contracts }) {
   const keys = {
     definition: "团队声明",
@@ -497,14 +402,14 @@ function mount() {
         />,
       ),
     );
-  const replay = document.getElementById("fulfillment-replay");
+  const replay = document.getElementById("release-replay");
   if (replay) {
     const steps = Array.from(replay.querySelectorAll("details"), (node) => ({
       id: node.dataset.phase,
       title: node.querySelector("summary").textContent,
       body: node.querySelector("p").textContent,
     }));
-    render(replay, <Replay steps={steps} />);
+    render(replay, <ReleaseReplay steps={steps} />);
     const examples = window.OrchpactExamples;
     render(
       document.getElementById("contract-explorer"),

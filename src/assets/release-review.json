@@ -1,0 +1,79 @@
+{
+  "example": "release-review",
+  "data_source": "synthetic",
+  "release": {
+    "version": "2.8.0",
+    "service": "订单查询 API",
+    "regions": ["亚太", "欧洲"],
+    "canary_traffic_pct": 5,
+    "observation_minutes": 20
+  },
+  "policy": {
+    "p95_limit_ms": 250,
+    "error_rate_limit_pct": 0.5,
+    "require_review": true
+  },
+  "evidence": {
+    "api": {
+      "id": "contract-1",
+      "cases_passed": 24,
+      "cases_total": 24
+    },
+    "database": {
+      "id": "schema-1",
+      "previous_version_compatible": true,
+      "rollback_rehearsed": true
+    },
+    "apac": {
+      "id": "apac-canary-1",
+      "p95_ms": 186,
+      "error_rate_pct": 0.08
+    },
+    "europe": {
+      "initial": {
+        "id": "eu-canary-1",
+        "p95_ms": 318,
+        "error_rate_pct": 0.14
+      },
+      "repair": "仅对欧洲候选实例预热读取缓存，重新采集同等时长的灰度样本。",
+      "retest": {
+        "id": "eu-canary-2",
+        "supersedes": "eu-canary-1",
+        "p95_ms": 212,
+        "error_rate_pct": 0.1
+      }
+    }
+  },
+  "decisions": [
+    {
+      "type": "hold",
+      "basis": ["eu-canary-1"],
+      "reason": "欧洲区域 P95 延迟超过 250 ms，暂缓全量放行。"
+    },
+    {
+      "type": "retest",
+      "rerun": ["eu-canary-2"],
+      "reuse": ["contract-1", "schema-1", "apac-canary-1"]
+    },
+    {
+      "type": "accept",
+      "reviewer_role": "值班负责人",
+      "basis": ["contract-1", "schema-1", "apac-canary-1", "eu-canary-2"],
+      "decision": "在该观测窗口与阈值下接受全量发布建议。"
+    }
+  ],
+  "delivery": {
+    "decision": "approved_recommendation",
+    "rollout_steps": [
+      {"region": "亚太", "traffic_pct": 25, "observe_minutes": 20},
+      {"region": "亚太", "traffic_pct": 100, "observe_minutes": 20},
+      {"region": "欧洲", "traffic_pct": 25, "observe_minutes": 20},
+      {"region": "欧洲", "traffic_pct": 100, "observe_minutes": 20}
+    ],
+    "rollback": {
+      "condition": "任一区域 P95 超过 250 ms，或错误率超过 0.5%",
+      "action": "停止放量，将受影响区域流量切回上一版本。"
+    },
+    "production_change_executed": false
+  }
+}

@@ -2,7 +2,7 @@
 
 项目介绍与在线文档，官网地址为 [orchpact.github.io](https://orchpact.github.io/)。服务源码在独立的 [orchpact/orchpact](https://github.com/orchpact/orchpact) 仓库。
 
-首页展示工作流如何分支、协作和验收交付。Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。交互控件由 React 与 shadcn/ui 构建。示例中的运行事件来自本地演示数据。
+首页用「双区域版本发布评审」展示并行取证、门禁阻断、定向复测和人工验收。Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。交互控件由 React 与 shadcn/ui 构建。示例中的运行事件来自本地演示数据。
 
 官网和文档遵循[视觉规范](design/identity/README.md)。靛蓝用于品牌与主操作，荧光黄标记示例中最终验收的交付。明暗主题、字标、图标和分享图均来自本站仓库。
 
