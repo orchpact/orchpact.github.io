@@ -4,16 +4,16 @@ Orchpact 是可自托管的 OrchFlow 工作流运行时。作者声明输入、�
 
 ## 第一次使用
 
-[安装与首次交付](/docs/getting-started/)从离线编译开始，接着在本机启动画布，发布报告助手，提交一次修改并确认修订稿。需要 Git、Python、uv 和 PostgreSQL，文本示例可用本机模型替身。
+[安装与首次交付](/docs/getting-started/)从本机画布开始。给报告流程加上提纲，检查数据怎样传到写作节点，再发布、修订和确认。需要 Git、Python、uv 和 PostgreSQL，可使用离线模型完成。
 
 ## 编写与发布工作流
 
 | 想完成的事 | 对应文档 |
 | --- | --- |
-| 从空白画布搭建会议行动项工作流 | [编写第一个工作流](/docs/tutorials/first-workflow/) |
-| 配置共享文本模型或安装和绑定 Word 插件 | [模型与插件](/docs/tutorials/resources/) |
-| 对比试运行、交换工作流文件并发布指定快照 | [试运行、对比与发布](/docs/tutorials/releases/) |
-| 让提交人补件，再由另一位成员独立审核 | [补件与独立审核](/docs/tutorials/review/) |
+| 逐个添加会议行动项节点、接线，并测试负责人缺失时如何回到修订 | [编写第一个工作流](/docs/tutorials/first-workflow/) |
+| 配置模型和插件，改变 Word 标题的来源并验证输出 | [模型与插件](/docs/tutorials/resources/) |
+| 用同一输入验证两个版本，发布所选快照，再把定义交给另一个应用 | [试运行、对比与发布](/docs/tutorials/releases/) |
+| 编写补件与审核流程，用两个账号验证退回和批准 | [补件与独立审核](/docs/tutorials/review/) |
 
 ## 部署与接入
 

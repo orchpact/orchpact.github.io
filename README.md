@@ -2,7 +2,7 @@
 
 本站是 Orchpact 的官网和文档仓库。 [文档总览](https://orchpact.github.io/docs/) · [安装与首次交付](https://orchpact.github.io/docs/getting-started/) · [项目规划](https://orchpact.github.io/docs/roadmap/)
 
-首页用报告助手说明如何从用户提交材料走到确认交付。[首次交付教程](https://orchpact.github.io/docs/getting-started/)可在本机复现，文本路径使用本地模型替身。Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。搜索和主题控件由 React 与 shadcn/ui 构建。
+首页用报告助手说明从提交材料到确认交付的过程。[首次交付教程](https://orchpact.github.io/docs/getting-started/)带读者在本机修改流程、检查数据连线、试运行并发布。Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。搜索和主题控件由 React 与 shadcn/ui 构建。
 
 官网和文档遵循[视觉规范](design/identity/README.md)。靛蓝用于品牌与主操作，荧光黄标记示例中最终验收的交付。明暗主题、字标、图标和分享图均来自本站仓库。
 
@@ -54,6 +54,8 @@ python3 scripts/sync_identity.py --check
 Orchpact 的教程和参考在本仓库维护。新增页面时在 `content/navigation.json` 加入 `file`、`slug`、`title` 和 `section`，然后运行构建及链接检查。站内链接使用明确的 `/docs/…/` 路径。涉及代码行为时，核对产品仓库的实现与测试，机器可读契约和运行示例保存在产品仓库。
 
 构建与 CI 只读取本站仓库。 [产品仓库](https://github.com/orchpact/orchpact)保留基本启动入口、贡献与安全政策、运行样例和测试。
+
+编写实操教程时，先说明最终要实现的行为。每个步骤写明操作入口、输入或配置、设置依据和可观察的验证结果。成品定义和自动化验收放在练习后，供读者对照。
 
 ## GitHub Pages
 

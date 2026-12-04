@@ -57,7 +57,7 @@ class SiteTests(unittest.TestCase):
     def test_homepage_uses_report_flow(self):
         dist = ROOT / 'dist'
         home = (dist / 'index.html').read_text()
-        self.assertIn('运行报告助手', home)
+        self.assertIn('动手改造报告助手', home)
         self.assertIn('/docs/operations/', home)
         self.assertIn('/docs/roadmap/', home)
         self.assertNotIn('/docs/v1/', home)
