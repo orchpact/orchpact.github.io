@@ -6,6 +6,8 @@ Orchpact 是开源、可自托管的 AI 工作流服务。把团队、步骤和�
 2. [在本机跑第一个示例](/docs/quickstart/)。从 Docker 安装到下载履约计划，沿同一篇教程操作。
 3. [制作自己的工作流](/docs/tutorials/first-workflow/)。在画布上连接节点，定义输入、团队和交付。
 
+[试用和部署独立 V1 运行时](/docs/v1/)。了解 OrchFlow、共享宿主与配对备份。
+
 ## 按任务查资料
 
 - [操作教程目录](/docs/tutorials/)。模型、组织、验收、升级与备份。

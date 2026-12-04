@@ -13,6 +13,12 @@
     "file": "content/reference/quickstart.md"
   },
   {
+    "section": "开始使用",
+    "slug": "v1",
+    "title": "Orchpact V1 试用与部署",
+    "file": "content/reference/v1.md"
+  },
+  {
     "section": "教程",
     "slug": "tutorials",
     "title": "教程目录",
