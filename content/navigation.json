@@ -7,26 +7,26 @@
   },
   {
     "section": "开始使用",
-    "slug": "v1",
-    "title": "V1 安装与首次交付",
-    "file": "content/reference/v1.md"
+    "slug": "getting-started",
+    "title": "安装与首次交付",
+    "file": "content/reference/getting-started.md"
   },
   {
     "section": "技术参考",
-    "slug": "v1/architecture",
-    "title": "V1 执行架构",
-    "file": "content/reference/v1-architecture.md"
+    "slug": "architecture",
+    "title": "执行架构",
+    "file": "content/reference/runtime-architecture.md"
   },
   {
     "section": "技术参考",
-    "slug": "v1/operations",
-    "title": "V1 团队部署、备份与恢复",
-    "file": "content/reference/v1-operations.md"
+    "slug": "operations",
+    "title": "团队部署、备份与恢复",
+    "file": "content/reference/operations.md"
   },
   {
     "section": "技术参考",
-    "slug": "v1/api",
-    "title": "V1 HTTP API 与表单",
-    "file": "content/reference/v1-api.md"
+    "slug": "api",
+    "title": "HTTP API 与表单",
+    "file": "content/reference/http-api.md"
   }
 ]

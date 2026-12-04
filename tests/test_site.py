@@ -1,5 +1,4 @@
 import importlib.util
-import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -30,22 +29,28 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(errors,[])
         self.assertEqual(counts['html_pages'], 7)
 
-    def test_only_v1_docs_are_published(self):
+    def test_public_docs_use_unversioned_routes(self):
         dist = ROOT / 'dist'
         docs = dist / 'docs'
         self.assertEqual({path.relative_to(docs).as_posix() for path in docs.rglob('*.html')}, {
-            'index.html', 'v1/index.html', 'v1/architecture/index.html',
-            'v1/operations/index.html', 'v1/api/index.html',
+            'index.html', 'getting-started/index.html', 'architecture/index.html',
+            'operations/index.html', 'api/index.html',
         })
         self.assertFalse((dist / 'source-docs.json').exists())
-        api = (docs / 'v1/api/index.html').read_text()
-        self.assertIn('orchpact.github.io/edit/main/content/reference/v1-api.md', api)
+        api = (docs / 'api/index.html').read_text()
+        self.assertIn('orchpact.github.io/edit/main/content/reference/http-api.md', api)
+        architecture = (docs / 'architecture/index.html').read_text()
+        self.assertIn('orchpact.ir.v1', architecture)
+        self.assertNotIn('CrewAI', architecture)
+        for path in docs.rglob('*.html'):
+            self.assertNotIn('Orchpact V1', path.read_text(), path)
 
-    def test_homepage_uses_v1_report_flow(self):
+    def test_homepage_uses_report_flow(self):
         dist = ROOT / 'dist'
         home = (dist / 'index.html').read_text()
         self.assertIn('运行报告助手', home)
-        self.assertIn('/docs/v1/operations/', home)
+        self.assertIn('/docs/operations/', home)
+        self.assertNotIn('/docs/v1/', home)
         for retired in ('equipment-handover', 'home.js', 'fulfillment-release.json', 'release-review.json'):
             self.assertFalse((dist / 'assets' / retired).exists(), retired)
 

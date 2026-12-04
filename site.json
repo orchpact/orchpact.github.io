@@ -4,5 +4,5 @@
   "url": "https://orchpact.github.io",
   "source_repository": "https://github.com/orchpact/orchpact",
   "website_repository": "https://github.com/orchpact/orchpact.github.io",
-  "description": "Orchpact V1 是可自托管的 OrchFlow 工作流运行时，支持编译、可恢复执行、人工审核和可核对的交付。"
+  "description": "Orchpact 是可自托管的 OrchFlow 工作流运行时，支持编译、可恢复执行、人工审核和可核对的交付。"
 }

@@ -1,10 +1,10 @@
-# V1 团队部署、备份与恢复
+# 团队部署、备份与恢复
 
 本机演示适合在同一浏览器完成第一份报告。共享宿主为一个工作空间提供持久 PostgreSQL、成员账号、两个独立的 HTTPS 入口和累计模型调用额度。
 
 ## 启动共享宿主
 
-安装 V1 后，用受控的服务环境设置 `ORCHPACT_DATABASE_URL` 和 `ORCHPACT_MODEL_SECRET_DIR`。数据库应专用，密钥目录使用绝对路径并仅服务账号可访问。以下命令在产品仓库根目录运行。
+安装 Orchpact 后，用受控的服务环境设置 `ORCHPACT_DATABASE_URL` 和 `ORCHPACT_MODEL_SECRET_DIR`。数据库应专用，密钥目录使用绝对路径并仅服务账号可访问。以下命令在产品仓库根目录运行。
 
 ```sh
 uv run --frozen python -m orchpact host init

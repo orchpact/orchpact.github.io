@@ -86,7 +86,7 @@ def render_page(page, pages, index, body, toc):
     mobile_toc = f'<details class="mobile-toc"><summary>本页内容</summary><nav aria-label="本页章节">{toc}</nav></details>' if has_toc else ''
     desktop_toc = f'<aside class="doc-toc"><nav aria-label="本页章节"><h2>本页内容</h2>{toc}</nav></aside>' if has_toc else ''
     return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="{title} · Orchpact V1 使用文档。"><title>{title} · Orchpact 文档</title><meta property="og:title" content="{title} · Orchpact 文档"><link rel="canonical" href="{SITE['url']}{path}">{public_head()}{diagram_scripts}</head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="{title} · Orchpact 使用文档。"><title>{title} · Orchpact 文档</title><meta property="og:title" content="{title} · Orchpact 文档"><link rel="canonical" href="{SITE['url']}{path}">{public_head()}{diagram_scripts}</head>
 <body class="docs-page"><a class="skip-link" href="#main">跳到正文</a>
 {public_header()}
 <div class="docs-layout">

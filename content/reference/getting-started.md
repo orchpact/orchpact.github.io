@@ -1,4 +1,4 @@
-# Orchpact V1 安装与首次交付
+# 安装与首次交付
 
 本页用报告助手跑通一次交付。你会在本机启动作者画布，发布一个应用版本，再以读者身份修改并确认稿件。报告的文本路径使用本地示例实现，无需供应商密钥。
 
@@ -44,6 +44,6 @@ uv run --frozen python examples/report-assistant/canvas.py --temporary-postgres 
 
 ## 团队部署与接入
 
-- [团队部署、备份与恢复](/docs/v1/operations/)说明共享登录、工作空间累计模型额度和恢复步骤。
-- [V1 执行架构](/docs/v1/architecture/)说明编译、执行和人工审核边界。
-- [V1 API 与输入契约](/docs/v1/api/)说明宿主路由、请求键和交互渠道。
+- [团队部署、备份与恢复](/docs/operations/)说明共享登录、工作空间累计模型额度和恢复步骤。
+- [执行架构](/docs/architecture/)说明编译、执行和人工审核边界。
+- [HTTP API 与表单](/docs/api/)说明宿主路由、请求键和交互渠道。
