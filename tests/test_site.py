@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -27,14 +28,22 @@ class SiteTests(unittest.TestCase):
     def test_complete_built_site_passes(self):
         errors,counts=check.validate(ROOT/'dist')
         self.assertEqual(errors,[])
-        self.assertEqual(counts['html_pages'], 7)
+        navigation = json.loads((ROOT / 'content/navigation.json').read_text())
+        self.assertEqual(counts['html_pages'], len(navigation) + 2)
+        self.assertEqual(
+            {page['file'] for page in navigation},
+            {path.relative_to(ROOT).as_posix() for path in (ROOT / 'content').rglob('*.md')},
+        )
 
     def test_public_docs_use_unversioned_routes(self):
         dist = ROOT / 'dist'
         docs = dist / 'docs'
         self.assertEqual({path.relative_to(docs).as_posix() for path in docs.rglob('*.html')}, {
             'index.html', 'getting-started/index.html', 'architecture/index.html',
-            'operations/index.html', 'api/index.html',
+            'operations/index.html', 'api/index.html', 'orchflow/index.html',
+            'roadmap/index.html', 'development/index.html',
+            'tutorials/first-workflow/index.html', 'tutorials/resources/index.html',
+            'tutorials/releases/index.html', 'tutorials/review/index.html',
         })
         self.assertFalse((dist / 'source-docs.json').exists())
         api = (docs / 'api/index.html').read_text()
@@ -50,6 +59,7 @@ class SiteTests(unittest.TestCase):
         home = (dist / 'index.html').read_text()
         self.assertIn('运行报告助手', home)
         self.assertIn('/docs/operations/', home)
+        self.assertIn('/docs/roadmap/', home)
         self.assertNotIn('/docs/v1/', home)
         for retired in ('equipment-handover', 'home.js', 'fulfillment-release.json', 'release-review.json'):
             self.assertFalse((dist / 'assets' / retired).exists(), retired)

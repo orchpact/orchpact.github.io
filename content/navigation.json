@@ -9,13 +9,43 @@
     "section": "开始使用",
     "slug": "getting-started",
     "title": "安装与首次交付",
-    "file": "content/reference/getting-started.md"
+    "file": "content/tutorials/getting-started.md"
+  },
+  {
+    "section": "进阶教程",
+    "slug": "tutorials/first-workflow",
+    "title": "从空白画布创建工作流",
+    "file": "content/tutorials/first-workflow.md"
+  },
+  {
+    "section": "进阶教程",
+    "slug": "tutorials/resources",
+    "title": "配置模型与插件",
+    "file": "content/tutorials/resources.md"
+  },
+  {
+    "section": "进阶教程",
+    "slug": "tutorials/releases",
+    "title": "比较、发布与交换工作流",
+    "file": "content/tutorials/releases.md"
+  },
+  {
+    "section": "进阶教程",
+    "slug": "tutorials/review",
+    "title": "补交材料与独立审核",
+    "file": "content/tutorials/review.md"
   },
   {
     "section": "技术参考",
     "slug": "architecture",
     "title": "执行架构",
     "file": "content/reference/runtime-architecture.md"
+  },
+  {
+    "section": "技术参考",
+    "slug": "orchflow",
+    "title": "OrchFlow 文件规范",
+    "file": "content/reference/orchflow.md"
   },
   {
     "section": "技术参考",
@@ -28,5 +58,17 @@
     "slug": "api",
     "title": "HTTP API 与表单",
     "file": "content/reference/http-api.md"
+  },
+  {
+    "section": "项目",
+    "slug": "roadmap",
+    "title": "项目规划",
+    "file": "content/reference/design/roadmap.md"
+  },
+  {
+    "section": "项目",
+    "slug": "development",
+    "title": "开发与验收",
+    "file": "content/reference/development.md"
   }
 ]

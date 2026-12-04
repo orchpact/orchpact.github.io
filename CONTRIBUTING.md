@@ -1,6 +1,6 @@
 # Contributing
 
-Use Python 3.11–3.13 and uv for static content. Rebuild React and shadcn/ui components with Node 22.13+ and npm. Run the build, link checker, Python tests and Node tests described in README.md. Keep the published V1 guides aligned with the product repository's implementation and tests.
+Use Python 3.11–3.13 and uv for static content. Rebuild React and shadcn/ui components with Node 22.13+ and npm. Run the build, link checker, Python tests and Node tests described in README.md. Maintain user and developer documentation here. Verify behavior against the product repository's implementation, contracts and tests. Route tutorials through `content/tutorials/`, reference through `content/reference/`, and planning through `content/reference/design/`.
 
 Use Conventional Commits: `type(scope): description`, at most 72 characters, with optional scope. Allowed types: build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test.
 

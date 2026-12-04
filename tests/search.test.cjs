@@ -8,13 +8,18 @@ test('the index uses unversioned routes and answers common task queries', () => 
   const fs = require('node:fs');
   const data = JSON.parse(fs.readFileSync(require('node:path').join(__dirname, '../dist/search-index.json'), 'utf8'));
   assert.deepEqual(data.map(row => row.url), [
-    '/docs/', '/docs/getting-started/', '/docs/architecture/', '/docs/operations/', '/docs/api/',
+    '/docs/', '/docs/getting-started/', '/docs/tutorials/first-workflow/', '/docs/tutorials/resources/',
+    '/docs/tutorials/releases/', '/docs/tutorials/review/', '/docs/architecture/', '/docs/orchflow/',
+    '/docs/operations/', '/docs/api/', '/docs/roadmap/', '/docs/development/',
   ]);
   assert.ok(data.every(row => !/\bv1\b/i.test(row.title)));
   for (const [query, expected] of [
     ['安装', '/docs/getting-started/'],
     ['API', '/docs/api/'],
     ['备份', '/docs/operations/'],
+    ['独立审核', '/docs/tutorials/review/'],
+    ['文件规范', '/docs/orchflow/'],
+    ['项目规划', '/docs/roadmap/'],
   ]) {
     assert.ok(rankDocuments(data, query).some(result => result.url === expected), query);
   }

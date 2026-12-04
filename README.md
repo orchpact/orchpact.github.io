@@ -1,6 +1,6 @@
 # Orchpact 官方网站
 
-本站发布 [Orchpact 文档](https://orchpact.github.io/docs/)，包括安装和首次交付、执行架构、共享宿主运维及 HTTP 接口。产品实现在独立的 [orchpact/orchpact](https://github.com/orchpact/orchpact) 仓库。
+本站是 Orchpact 的官网和文档仓库。 [文档总览](https://orchpact.github.io/docs/) · [安装与首次交付](https://orchpact.github.io/docs/getting-started/) · [项目规划](https://orchpact.github.io/docs/roadmap/)
 
 首页用报告助手说明如何从用户提交材料走到确认交付。[首次交付教程](https://orchpact.github.io/docs/getting-started/)可在本机复现，文本路径使用本地模型替身。Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。搜索和主题控件由 React 与 shadcn/ui 构建。
 
@@ -43,7 +43,9 @@ python3 scripts/sync_identity.py --check
 
 - `src/index.html` 和 `src/assets/`：官网介绍、交互与视觉。
 - `content/pages/`：文档总览等站内入口。
-- `content/reference/`：安装教程、执行架构、运维指南和 HTTP API 参考。
+- `content/tutorials/`：安装、流程创作、运行发布、资源绑定和审核教程。
+- `content/reference/`：架构、运维、HTTP API、OrchFlow 文件规范、开发与验收。
+- `content/reference/design/`：项目规划与设计文档。
 - `content/navigation.json`：当前发布页面的分组、标题和 URL，也是搜索索引和站点地图的范围。
 - `scripts/`：静态构建和站内链接检查。
 
@@ -51,7 +53,7 @@ python3 scripts/sync_identity.py --check
 
 Orchpact 的教程和参考在本仓库维护。新增页面时在 `content/navigation.json` 加入 `file`、`slug`、`title` 和 `section`，然后运行构建及链接检查。站内链接使用明确的 `/docs/…/` 路径。涉及代码行为时，核对产品仓库的实现与测试，机器可读契约和运行示例保存在产品仓库。
 
-构建与 CI 只读取本站仓库。运行教程可链接产品仓库的配套文档。
+构建与 CI 只读取本站仓库。 [产品仓库](https://github.com/orchpact/orchpact)保留基本启动入口、贡献与安全政策、运行样例和测试。
 
 ## GitHub Pages
 
