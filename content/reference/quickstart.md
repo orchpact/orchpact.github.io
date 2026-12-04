@@ -1,5 +1,7 @@
 # 从安装到第一份交付
 
+这篇教程适用于保留了旧版 Docker 项目源码的读者。安装当前 `main` 请使用 [V1 试用与部署指南](/docs/v1/)。
+
 这篇教程从一台没有 Orchpact 的电脑开始。完成后，你会从后台下载一份经过校验的多仓订单履约计划。想先了解平台如何处理并行检查、返工和放行，可以打开官网的[设备交付实战示例](/docs/equipment-handover/)。本教程实际运行后台内置的多仓订单履约。
 
 ## 1. 准备工具
@@ -15,8 +17,7 @@
 逐行复制，按回车执行。Windows 若没有 `python3` 命令，把最后一行换成 `py -3 docker/start.py`。
 
 ```sh
-git clone https://github.com/orchpact/orchpact.git
-cd orchpact
+cd /path/to/legacy-orchpact
 python3 docker/start.py
 ```
 

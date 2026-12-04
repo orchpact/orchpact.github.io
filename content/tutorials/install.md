@@ -1,5 +1,7 @@
 # 01 · 安装与登录
 
+本页适用于已有旧版 Docker 项目源码的环境。安装当前 `main` 请使用 [V1 试用与部署指南](/docs/v1/)。
+
 目标是在自己电脑上启动 Orchpact 和 PostgreSQL，并打开管理台。安装到这一步无需模型密钥，也无需单独安装 PostgreSQL。已有数据的实例请走[升级教程](/docs/tutorials/upgrade/)。
 
 ## 第一步：安装工具并确认能用
@@ -22,8 +24,7 @@ Windows 若找不到 `python3`，试 `py -3 --version`。如果 `docker info` �
 在终端逐行执行：
 
 ```sh
-git clone https://github.com/orchpact/orchpact.git
-cd orchpact
+cd /path/to/legacy-orchpact
 python3 docker/start.py
 ```
 

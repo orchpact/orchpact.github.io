@@ -90,7 +90,8 @@ def render_page(page, pages, index, body, toc, provenance):
     navigation = nav_html(pages, page['slug'])
     source = page.get('source')
     source_note = ('<a class="source-note" href="' + source_link(source, provenance) + '">来源 · ' + escape(provenance['commit'][:7]) + '</a>') if source else ''
-    edit_url = ('https://github.com/orchpact/orchpact/edit/main/' + quote(source, safe='/')) if source else 'https://github.com/orchpact/orchpact.github.io/edit/main/' + page['file']
+    edit_link = '' if source else ('<a href="https://github.com/orchpact/orchpact.github.io/edit/main/'
+                                   + quote(page['file'], safe='/') + '">编辑此页 ↗</a>')
     previous = pages[index - 1] if index else None
     following = pages[index + 1] if index + 1 < len(pages) else None
     pagination = ''.join('<a class="' + direction + '" href="' + route(p['slug']) + '"><small>' + label + '</small><strong>' + escape(p['title']) + ' ' + arrow + '</strong></a>' for p, direction, label, arrow in [(previous, 'previous', '上一篇', '←'), (following, 'next', '下一篇', '→')] if p)
@@ -114,7 +115,7 @@ def render_page(page, pages, index, body, toc, provenance):
     <div class="document-meta"><div><a href="/docs/">文档</a><span aria-hidden="true">›</span><span>{escape(page['section'])}</span></div>{source_note}</div>
     <article class="prose">{body}</article>
     <nav class="page-turn" aria-label="相邻文档">{pagination}</nav>
-    <footer class="doc-footer"><a href="{edit_url}">编辑此页 ↗</a><a href="https://github.com/orchpact/orchpact/blob/main/LICENSE">MIT</a></footer>
+    <footer class="doc-footer">{edit_link}<a href="https://github.com/orchpact/orchpact.github.io/blob/main/LICENSE">MIT</a></footer>
   </main>
   {desktop_toc}
 </div>

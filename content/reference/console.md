@@ -28,7 +28,7 @@
 
 运行详情中的「运行完成」记录执行状态。验收项通过后显示其验收结果，最终交付通过验收时才出现荧光黄色的交付标记。等待人工验收、结果未知和运行失败都有独立的文字状态。
 
-设计与运行视图共用 `@xyflow/react` 画布，登录、工作台导航和操作对话框使用 shadcn/ui。两个仓库各自维护并打包浏览器资源，使用者安装 Orchpact 时无需安装 Node。修改界面的开发者可参阅[引擎贡献指南](https://github.com/orchpact/orchpact/blob/main/CONTRIBUTING.md)和[官网构建说明](https://github.com/orchpact/orchpact.github.io/blob/main/README.md)。
+设计与运行视图共用 `@xyflow/react` 画布，登录、工作台导航和操作对话框使用 shadcn/ui。两个仓库各自维护并打包浏览器资源，使用者安装 Orchpact 时无需安装 Node。修改旧版界面的开发者可参阅[旧版引擎贡献指南](/docs/contributing/)和[官网构建说明](https://github.com/orchpact/orchpact.github.io/blob/main/README.md)。
 
 ## 在画布上操作的是哪一份流程
 
