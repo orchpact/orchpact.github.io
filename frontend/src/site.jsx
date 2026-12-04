@@ -10,7 +10,6 @@ import {
   Sun,
 } from "lucide-react";
 import {
-  Badge,
   Button,
   Dialog,
   DialogContent,
@@ -18,13 +17,7 @@ import {
   DialogTitle,
   DialogTrigger,
   Input,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
 } from "./components/ui";
-
-import { HandoverReplay } from "./handover-replay";
 
 const icons = { system: Laptop, light: Sun, dark: Moon };
 const themeNames = { system: "跟随系统", light: "浅色", dark: "深色" };
@@ -86,124 +79,6 @@ function CopyCode({ read }) {
       <Clipboard size={15} aria-hidden="true" />
       <span aria-live="polite">{label}</span>
     </Button>
-  );
-}
-
-function ContractExplorer({ contracts }) {
-  const keys = {
-    definition: "团队声明",
-    binding: "资源安装",
-    invocation: "直接运行",
-    snapshot: "运行记录",
-  };
-  const code = useRef(null);
-  const [key, setKey] = useState("definition");
-  return (
-    <Tabs value={key} onValueChange={setKey} className="explorer">
-      <TabsList aria-label="声明或调用片段">
-        {Object.entries(keys).map(([id, label]) => (
-          <TabsTrigger key={id} value={id}>
-            {label}
-          </TabsTrigger>
-        ))}
-      </TabsList>
-      {Object.keys(keys).map((id) => (
-        <TabsContent key={id} value={id}>
-          <div className="code-window">
-            <header>
-              <span>{contracts[id].file}</span>
-              <CopyCode read={() => code.current} />
-            </header>
-            <pre tabIndex="0">
-              <code ref={id === key ? code : null}>
-                {JSON.stringify(contracts[id].value, null, 2)}
-              </code>
-            </pre>
-          </div>
-          <p>{contracts[id].caption}</p>
-        </TabsContent>
-      ))}
-    </Tabs>
-  );
-}
-function RuntimeExplorer({ examples }) {
-  const [state, setState] = useState(examples.initialState);
-  const dispatch = (action) =>
-    setState((old) => examples.transition(old, action));
-  const frames = examples.scenarios[state.scenario],
-    frame = frames[state.index];
-  const accepted =
-    frame.record.review?.passed &&
-    frame.record.review.reviewed_artifact_ids?.includes(frame.record.artifact);
-  const tone = accepted ? "accepted" : frame.tone || "info";
-  const labels = {
-    normal: "正常交付",
-    repair: "审校返工",
-    unknown: "结果未知",
-  };
-  return (
-    <Tabs
-      className="explorer"
-      value={state.scenario}
-      onValueChange={(value) => dispatch({ type: "scenario", value })}
-    >
-      <TabsList aria-label="执行场景">
-        {Object.entries(labels).map(([key, label]) => (
-          <TabsTrigger key={key} value={key}>
-            {label}
-          </TabsTrigger>
-        ))}
-      </TabsList>
-      <TabsContent value={state.scenario}>
-        <div className="runtime-grid">
-          <ol className="event-rail">
-            {frames.map(({ label }, index) => (
-              <li key={label}>
-                <Button
-                  variant="ghost"
-                  aria-current={index === state.index ? "step" : undefined}
-                  onClick={() => dispatch({ type: "select", index })}
-                >
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  {label}
-                </Button>
-              </li>
-            ))}
-          </ol>
-          <div className="event-body">
-            <Badge className={`outcome outcome-${tone}`}>
-              {accepted && <Check size={14} aria-hidden="true" />}
-              {frame.badge}
-            </Badge>
-            <h3>{frame.title}</h3>
-            <p>{frame.description}</p>
-            <div className="code-window">
-              <header>{frame.recordLabel}</header>
-              <pre tabIndex="0">
-                <code>{JSON.stringify(frame.record, null, 2)}</code>
-              </pre>
-            </div>
-            <p>{frame.note}</p>
-            <div className="event-actions">
-              <Button
-                variant="outline"
-                disabled={!state.index}
-                onClick={() => dispatch({ type: "previous" })}
-              >
-                上一步
-              </Button>
-              <Button
-                variant="outline"
-                disabled={state.index === frames.length - 1}
-                onClick={() => dispatch({ type: "next" })}
-              >
-                下一步
-              </Button>
-            </div>
-          </div>
-        </div>
-      </TabsContent>
-    </Tabs>
   );
 }
 
@@ -402,30 +277,6 @@ function mount() {
         />,
       ),
     );
-  const replay = document.getElementById("handover-replay");
-  if (replay) {
-    const steps = Array.from(replay.querySelectorAll("details"), (node) => ({
-      id: node.dataset.phase,
-      title: node.querySelector("summary").textContent,
-      body: node.querySelector("p").textContent,
-    }));
-    render(replay, <HandoverReplay steps={steps} />);
-    const examples = window.OrchpactExamples;
-    render(
-      document.getElementById("contract-explorer"),
-      <ContractExplorer contracts={examples.contracts} />,
-    );
-    render(
-      document.getElementById("runtime-explorer"),
-      <RuntimeExplorer examples={examples} />,
-    );
-    function revealSection() {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target?.matches("details")) target.open = true;
-    }
-    window.addEventListener("hashchange", revealSection);
-    revealSection();
-  }
 }
 if (document.readyState === "loading")
   document.addEventListener("DOMContentLoaded", mount, { once: true });

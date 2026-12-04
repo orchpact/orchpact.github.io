@@ -63,15 +63,14 @@ def check():
         for folder in (vendor, ROOT / 'dist/assets/vendor/mermaid'):
             if hashlib.sha256((folder / name).read_bytes()).hexdigest() != digest:
                 errors.append('Mermaid distribution hash mismatch: ' + str(folder / name))
-    manifest = json.loads((ROOT / 'source-docs.json').read_text())
-    for row in manifest['documents']:
-        if hashlib.sha256((ROOT / row['file']).read_bytes()).hexdigest() != row['sha256']:
-            errors.append('source snapshot hash mismatch: ' + row['file'])
     index = json.loads((ROOT / 'dist/search-index.json').read_text())
-    if len(index) != len(json.loads((ROOT / 'content/navigation.json').read_text())): errors.append('search index coverage mismatch')
+    pages = json.loads((ROOT / 'content/navigation.json').read_text())
+    expected_routes = ['/docs/' + (page['slug'] + '/' if page['slug'] else '') for page in pages]
+    if [row['url'] for row in index] != expected_routes:
+        errors.append('search index coverage mismatch')
     if '/admin/' in (ROOT / 'dist/index.html').read_text(): errors.append('website must not expose a management entrance')
     if errors: raise SystemExit('\n'.join(errors))
-    print(json.dumps(dict(passed=True, **counts, source_documents=len(manifest['documents']), source_commit=manifest['commit'])))
+    print(json.dumps(dict(passed=True, **counts)))
 
 
 if __name__ == '__main__':

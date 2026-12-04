@@ -1,8 +1,8 @@
 # Orchpact 官方网站
 
-项目介绍与在线文档，官网地址为 [orchpact.github.io](https://orchpact.github.io/)。服务源码在独立的 [orchpact/orchpact](https://github.com/orchpact/orchpact) 仓库。
+本站发布 [Orchpact V1 文档](https://orchpact.github.io/docs/)，包括安装和首次交付、执行架构、共享宿主运维及 HTTP 接口。产品实现在独立的 [orchpact/orchpact](https://github.com/orchpact/orchpact) 仓库。
 
-首页的[仓储环境监控设备交付案例](https://orchpact.github.io/docs/equipment-handover/)展示现场资料核验、复测、人工验收与 12 份可下载的 Word 文件。Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。交互控件由 React 与 shadcn/ui 构建。案例使用虚构现场资料，交付文件由工作流实际生成。可复现的工具和资料在 `examples/equipment-handover/`。
+首页用报告助手说明如何从用户提交材料走到确认交付。[首次交付教程](https://orchpact.github.io/docs/v1/)可在本机复现，文本路径使用本地模型替身。Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。搜索和主题控件由 React 与 shadcn/ui 构建。
 
 官网和文档遵循[视觉规范](design/identity/README.md)。靛蓝用于品牌与主操作，荧光黄标记示例中最终验收的交付。明暗主题、字标、图标和分享图均来自本站仓库。
 
@@ -19,7 +19,7 @@ uv sync --frozen
 uv run python scripts/build.py
 uv run python scripts/check.py
 uv run python -m unittest discover -s tests
-node --test tests/*.test.cjs
+node --test tests/search.test.cjs
 uv run python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
@@ -45,23 +45,14 @@ python3 scripts/sync_identity.py --check
 - `content/pages/`：文档总览等站内入口。
 - `content/tutorials/`：从安装到运维的操作教程，发布在 `/docs/tutorials/`。
 - `content/reference/`：架构、工作流协议、API、部署与设计原文。导航中标明 `file` 的页面直接在本仓库编辑。
-- `content/navigation.json`：分组、标题和稳定 URL。`former_source` 将历史源码链接映射到官网页面。
-- `source-docs.json`：少数随代码维护的项目政策、契约索引和示例索引的源码提交与快照哈希。构建核对这些快照，并链接其原文。
-- `scripts/`：静态构建、链接检查和剩余快照的显式同步。
+- `content/navigation.json`：当前发布页面的分组、标题和 URL，也是搜索索引和站点地图的范围。
+- `scripts/`：静态构建和站内链接检查。
 
 ## 修改文档
 
-教程、架构、API、运维和设计页直接在本仓库修改。新增页面时在 `content/navigation.json` 加入 `file`、`slug`、`title` 和 `section`，然后运行构建及链接检查。文件里的站内链接使用明确的 `/docs/…/` 路径。涉及代码行为时，核对主仓库实现与测试，把机器可读契约和运行示例继续放在主仓库。
+当前 V1 的教程和参考在本仓库维护。新增页面时在 `content/navigation.json` 加入 `file`、`slug`、`title` 和 `section`，然后运行构建及链接检查。站内链接使用明确的 `/docs/…/` 路径。涉及代码行为时，核对产品仓库的实现与测试，机器可读契约和运行示例保存在产品仓库。
 
-仍随代码维护的页面用导航字段 `source` 登记，当前只有贡献、安全、契约索引和示例索引。它们更新后，从干净且已提交的源码检出导入：
-
-```sh
-uv run python scripts/sync_docs.py --source /absolute/path/to/orchpact
-uv run python scripts/build.py
-uv run python scripts/check.py
-```
-
-同步只读取上述 `source` 带入的已提交文件。已经迁到官网的原文不再同步。构建与 CI 只读取本站仓库，源码示例链接指向可核对的提交。搜索索引不访问用户实例。
+构建与 CI 只读取本站仓库。引用产品历史代码时使用已核实的提交，运行教程链接到当前产品文档。
 
 ## GitHub Pages
 

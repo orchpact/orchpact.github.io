@@ -7,248 +7,26 @@
   },
   {
     "section": "开始使用",
-    "slug": "quickstart",
-    "title": "从安装到第一份交付",
-    "former_source": "docs/GETTING_STARTED.md",
-    "file": "content/reference/quickstart.md"
-  },
-  {
-    "section": "开始使用",
     "slug": "v1",
-    "title": "Orchpact V1 试用与部署",
+    "title": "V1 安装与首次交付",
     "file": "content/reference/v1.md"
   },
   {
-    "section": "教程",
-    "slug": "tutorials",
-    "title": "教程目录",
-    "file": "content/tutorials/index.md"
+    "section": "技术参考",
+    "slug": "v1/architecture",
+    "title": "V1 执行架构",
+    "file": "content/reference/v1-architecture.md"
   },
   {
-    "section": "教程",
-    "slug": "tutorials/install",
-    "title": "01 · 安装与登录",
-    "file": "content/tutorials/install.md"
+    "section": "技术参考",
+    "slug": "v1/operations",
+    "title": "V1 团队部署、备份与恢复",
+    "file": "content/reference/v1-operations.md"
   },
   {
-    "section": "教程",
-    "slug": "tutorials/models",
-    "title": "02 · 接入模型与分配积分",
-    "file": "content/tutorials/models.md"
-  },
-  {
-    "section": "教程",
-    "slug": "tutorials/first-workflow",
-    "title": "03 · 制作第一个工作流",
-    "file": "content/tutorials/first-workflow.md"
-  },
-  {
-    "section": "教程",
-    "slug": "tutorials/teams",
-    "title": "04 · 多角色与多步骤协作",
-    "file": "content/tutorials/teams.md"
-  },
-  {
-    "section": "教程",
-    "slug": "tutorials/workspace",
-    "title": "05 · 账号、空间与邀请",
-    "file": "content/tutorials/workspace.md"
-  },
-  {
-    "section": "教程",
-    "slug": "tutorials/revisions",
-    "title": "06 · 发布修订与升级安装",
-    "file": "content/tutorials/revisions.md"
-  },
-  {
-    "section": "教程",
-    "slug": "tutorials/delivery",
-    "title": "07 · 查看执行、验收与排错",
-    "file": "content/tutorials/delivery.md"
-  },
-  {
-    "section": "教程",
-    "slug": "tutorials/api",
-    "title": "08 · 从程序调用工作流",
-    "file": "content/tutorials/api.md"
-  },
-  {
-    "section": "教程",
-    "slug": "tutorials/tools",
-    "title": "09 · 连接工具与审批写入",
-    "file": "content/tutorials/tools.md"
-  },
-  {
-    "section": "教程",
-    "slug": "tutorials/verification",
-    "title": "10 · 为交付添加验证",
-    "file": "content/tutorials/verification.md"
-  },
-  {
-    "section": "教程",
-    "slug": "tutorials/backup",
-    "title": "11 · 备份与恢复演练",
-    "file": "content/tutorials/backup.md"
-  },
-  {
-    "section": "教程",
-    "slug": "tutorials/upgrade",
-    "title": "12 · 安全升级实例",
-    "file": "content/tutorials/upgrade.md"
-  },
-  {
-    "section": "教程",
-    "slug": "tutorials/components",
-    "title": "13 · 编写并复用组件",
-    "file": "content/tutorials/components.md"
-  },
-  {
-    "section": "开始使用",
-    "slug": "equipment-handover",
-    "title": "设备交付实战示例",
-    "file": "content/reference/equipment-handover.md"
-  },
-  {
-    "section": "开始使用",
-    "slug": "examples",
-    "title": "工作流示例与交付验证",
-    "source": "examples/README.md"
-  },
-  {
-    "section": "开始使用",
-    "slug": "architecture",
-    "title": "架构与边界",
-    "former_source": "docs/ARCHITECTURE.md",
-    "file": "content/reference/architecture.md"
-  },
-  {
-    "section": "定义与执行",
-    "slug": "execution",
-    "title": "CrewAI 与 Orchpact 职责边界",
-    "former_source": "docs/EXECUTION_BOUNDARY.md",
-    "file": "content/reference/execution.md"
-  },
-  {
-    "section": "定义与执行",
-    "slug": "teams",
-    "title": "执行团队与岗位",
-    "former_source": "docs/TEAM_EXECUTION.md",
-    "file": "content/reference/teams.md"
-  },
-  {
-    "section": "定义与执行",
-    "slug": "workflows",
-    "title": "工作流定义与空间安装",
-    "former_source": "docs/WORKFLOWS.md",
-    "file": "content/reference/workflows.md"
-  },
-  {
-    "section": "定义与执行",
-    "slug": "applications",
-    "title": "直接运行工作流 API",
-    "former_source": "docs/APPLICATIONS.md",
-    "file": "content/reference/applications.md"
-  },
-  {
-    "section": "定义与执行",
-    "slug": "workspaces",
-    "title": "账号与 Workspace",
-    "former_source": "docs/WORKSPACES.md",
-    "file": "content/reference/workspaces.md"
-  },
-  {
-    "section": "定义与执行",
-    "slug": "providers",
-    "title": "模型、工具与定价",
-    "former_source": "docs/PROVIDERS.md",
-    "file": "content/reference/providers.md"
-  },
-  {
-    "section": "定义与执行",
-    "slug": "console",
-    "title": "管理台",
-    "former_source": "docs/CONSOLE.md",
-    "file": "content/reference/console.md"
-  },
-  {
-    "section": "部署与维护",
-    "slug": "docker",
-    "title": "独立 Docker 运行",
-    "former_source": "docker/README.md",
-    "file": "content/reference/docker.md"
-  },
-  {
-    "section": "部署与维护",
-    "slug": "postgresql",
-    "title": "PostgreSQL 与备份恢复",
-    "former_source": "docs/POSTGRESQL.md",
-    "file": "content/reference/postgresql.md"
-  },
-  {
-    "section": "部署与维护",
-    "slug": "validation",
-    "title": "发行验证",
-    "former_source": "docs/RELEASE_VALIDATION.md",
-    "file": "content/reference/validation.md"
-  },
-  {
-    "section": "接口与项目",
-    "slug": "contracts",
-    "title": "公开契约",
-    "source": "contracts/README.md"
-  },
-  {
-    "section": "接口与项目",
-    "slug": "compatibility",
-    "title": "公开接口与版本策略",
-    "former_source": "docs/COMPATIBILITY.md",
-    "file": "content/reference/compatibility.md"
-  },
-  {
-    "section": "接口与项目",
-    "slug": "naming",
-    "title": "名称与接口标识",
-    "former_source": "docs/NAMING.md",
-    "file": "content/reference/naming.md"
-  },
-  {
-    "section": "接口与项目",
-    "slug": "repositories",
-    "title": "仓库与文档维护",
-    "former_source": "docs/REPOSITORIES.md",
-    "file": "content/reference/repositories.md"
-  },
-  {
-    "section": "参与项目",
-    "slug": "contributing",
-    "title": "参与贡献",
-    "source": "CONTRIBUTING.md"
-  },
-  {
-    "section": "参与项目",
-    "slug": "security",
-    "title": "安全报告",
-    "source": "SECURITY.md"
-  },
-  {
-    "section": "项目设计",
-    "slug": "showcase",
-    "title": "官网与实例入口",
-    "former_source": "docs/SHOWCASE.md",
-    "file": "content/reference/showcase.md"
-  },
-  {
-    "section": "项目设计",
-    "slug": "design/tool-component-verification",
-    "title": "工具、组件与验证设计",
-    "former_source": "docs/design/tool-component-verification.md",
-    "file": "content/reference/design/tool-component-verification.md"
-  },
-  {
-    "section": "项目设计",
-    "slug": "design/implementation-plan",
-    "title": "历史工程实施计划",
-    "former_source": "Orchpact_Implementation_Plan.md",
-    "file": "content/reference/design/implementation-plan.md"
+    "section": "技术参考",
+    "slug": "v1/api",
+    "title": "V1 HTTP API 与表单",
+    "file": "content/reference/v1-api.md"
   }
 ]

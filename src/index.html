@@ -9,7 +9,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Orchpact（序契）是开源、可自托管的 AI 工作流引擎。在无限画布上组合团队和工具，用同一份契约检查交付。"
+      content="Orchpact（序契）是可自托管的 OrchFlow 工作流运行时。编译工作流、保存运行进度并验收实际交付。"
     />
     <meta
       property="og:title"
@@ -17,7 +17,7 @@
     />
     <meta
       property="og:description"
-      content="组合节点，运行团队，按契约验收每一份交付。"
+      content="从画布编译到固定版本，在可恢复的工作流中审核并确认交付。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://orchpact.github.io/" />
@@ -35,7 +35,6 @@
     <link rel="stylesheet" href="/assets/ui/site.css" />
     <link rel="stylesheet" href="/assets/public.css" />
     <link rel="stylesheet" href="/assets/site.css" />
-    <script src="/assets/home.js" defer></script>
     <script type="module" src="/assets/ui/site.js"></script>
     <title>Orchpact 序契 · 在画布上编排 AI 工作流</title>
   </head>
@@ -57,7 +56,7 @@
             alt=""
         /></a>
         <nav class="primary-nav" aria-label="主导航">
-          <a href="#demo">交付示例</a><a href="/docs/">文档</a>
+          <a href="#demo">报告助手</a><a href="/docs/">文档</a>
         </nav>
         <div class="header-actions">
           <div data-theme-control></div>
@@ -75,12 +74,12 @@
             在画布上编排<br /><span lang="en">AI</span> 工作流。
           </h1>
           <p class="hero-lede">
-            把团队、工具和验收规则连成一张图。从任意节点拉出分支，把一组节点封装成工作流，交给其他人安装运行。
+            把节点、资源与审核规则写成 OrchFlow。在画布编译并发布固定版本，读者可以审稿、修订和确认交付。
           </p>
           <div class="hero-actions">
             <a class="action-link" href="/docs/v1/"
               >本机试用 V1</a
-            ><a class="text-link" href="/docs/architecture/">了解旧版架构</a>
+            ><a class="text-link" href="/docs/v1/architecture/">查看执行架构</a>
           </div>
           <p class="hero-facts">
             OrchFlow 1 <span aria-hidden="true">/</span> 可自托管
@@ -89,30 +88,25 @@
         <section class="replay" id="demo" aria-labelledby="demo-title">
           <header class="replay-heading">
             <div>
-              <p class="overline">企业交付示例</p>
-              <h2 id="demo-title">仓储环境监控设备交付</h2>
+              <h2 id="demo-title">报告助手</h2>
             </div>
           </header>
-          <div id="handover-replay">
-            <details class="replay-fallback" name="equipment-handover" data-phase="input">
-              <summary>现场资料</summary>
-              <p>三个区域、九台设备。一份 Excel 记录设备、调试和告警数据，现场照片按设备或区域关联。</p>
-              <a href="/assets/equipment-handover/example.zip" download>下载样例与工具</a>
+          <div>
+            <details class="replay-fallback" name="report-assistant" open>
+              <summary>提交主题与材料</summary>
+              <p>打开发布版本，选择纯文本或 Word。运行开始前，宿主检查所选格式需要的资源。</p>
             </details>
-            <details class="replay-fallback" name="equipment-handover" data-phase="blocked">
-              <summary>退回补测</summary>
-              <p>T-04 温度偏差为 0.80 °C，超过 0.50 °C 上限。保留检查报告，停止生成交付包。</p>
-              <a href="/assets/equipment-handover/blocked-checks.json" download>下载退回报告</a>
+            <details class="replay-fallback" name="report-assistant">
+              <summary>阅读草稿并提出修改</summary>
+              <p>修改意见绑定当前候选。新稿生成后，运行在新的等待点等候审核。</p>
             </details>
-            <details class="replay-fallback" name="equipment-handover" data-phase="accepted" open>
-              <summary>成套交付</summary>
-              <p>复测通过后生成 12 份可编辑 Word 文档，验收人在运行画布核对并确认交付。</p>
-              <a href="/assets/equipment-handover/delivery.zip" download>下载交付包 ZIP</a>
+            <details class="replay-fallback" name="report-assistant">
+              <summary>确认并下载交付</summary>
+              <p>确认锁定实际预览的候选。绑定 Word 插件后，读者可以下载已确认的 DOCX。</p>
             </details>
           </div>
           <footer class="replay-footnote">
-            <span>用虚构现场资料实际运行生成。</span>
-            <a href="/docs/equipment-handover/">验收标准与复现步骤</a>
+            <a href="/docs/v1/#发布并确认第一份报告">运行报告助手</a>
           </footer>
         </section>
       </section>
@@ -137,9 +131,9 @@
               ></span>
               <h3>组合与分支</h3>
               <p>
-                在画布上定义节点的输入、负责团队和输出。从运行记录中的节点继续探索新的分支。
+                在画布连接节点的输入和输出。编译检查端口、分支、资源需求和允许的影响。
               </p>
-              <a class="text-link" href="/docs/tutorials/first-workflow/"
+              <a class="text-link" href="/docs/v1/#从样例制作自己的工作流"
                 >制作自己的工作流</a
               >
             </article>
@@ -155,11 +149,11 @@
                 >
                   <path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4" /></svg
               ></span>
-              <h3>发布与安装</h3>
+              <h3>试运行与发布</h3>
               <p>
-                把约定发布为固定修订。每个工作空间绑定自己的模型、工具和预算，按需升级。
+                在工作空间配置模型和插件。选择已经产生候选或结果的试运行，发布供读者使用的固定版本。
               </p>
-              <a class="text-link" href="/docs/workflows/">阅读工作流协议</a>
+              <a class="text-link" href="/docs/v1/architecture/">查看工作流如何执行</a>
             </article>
             <article>
               <span class="node-glyph" aria-hidden="true"
@@ -176,10 +170,10 @@
               ></span>
               <h3>验证与交付</h3>
               <p>
-                在画布上检查每次运行的产物、证据和验收记录。返工后的新稿单独验证。
+                读者针对当前稿件提交意见，审核员通过待办退回或批准。确认交付绑定实际看到的候选。
               </p>
-              <a class="text-link" href="/docs/tutorials/verification/"
-                >为交付添加验证</a
+              <a class="text-link" href="/docs/v1/api/"
+                >查看表单与确认接口</a
               >
             </article>
           </div>
@@ -212,54 +206,27 @@ uv run --frozen python -m orchpact compile examples/report-assistant/report-assi
       >
         <div class="wrap">
           <div class="split-heading">
-            <h2 id="architecture-title">旧版的两层编排</h2>
-            <a class="text-link" href="/docs/execution/">执行职责与调用边界</a>
+            <h2 id="architecture-title">编译与可恢复执行</h2>
+            <a class="text-link" href="/docs/v1/architecture/">执行架构</a>
           </div>
           <div class="architecture-grid">
             <article>
-              <h3>Orchpact</h3>
+              <h3>编译器</h3>
               <p>
-                在阶段之间推进依赖图，冻结运行快照，检查权限、预算和验收证据。
+                将类型化工作流编译成指令表，记录各输入分支允许的影响和必须绑定的资源。
               </p>
             </article>
             <article>
-              <h3>CrewAI</h3>
+              <h3>执行器</h3>
               <p>
-                在阶段内部启动本次
-                Crew。多个岗位共享上下文，在获准的工具与行动额度内协作。
+                按指令推进调用和人工等待，将执行位置、候选和付费回执保存到 PostgreSQL。
               </p>
             </article>
           </div>
-          <details class="technical-fold" id="definition">
-            <summary>查看工作流声明与 API 片段</summary>
-            <div id="contract-explorer">
-              <p>
-                定义声明能力槽位，安装时把槽位绑定到工作空间的实际资源。发起运行时引用已安装的修订。
-              </p>
-              <a class="text-link" href="/docs/workflows/"
-                >阅读声明与安装协议</a
-              >
-            </div>
-          </details>
-          <details class="technical-fold" id="execution">
-            <summary>探索正常交付、审校返工和未知结果</summary>
-            <div id="runtime-explorer">
-              <p>
-                正常执行依次校验准入、冻结快照、启动
-                Crew、检查调用授权与预算、登记产物并独立审校。返工后重新验收，未知的付费结果先核对回执。
-              </p>
-              <a class="text-link" href="/docs/teams/">阅读团队执行设计</a>
-            </div>
-          </details>
           <div class="reference-links">
-            <a
-              id="governance"
-              class="text-link"
-              href="/docs/workflows/#可信-verifier-与验收"
-              >可信验证与验收</a
-            ><a id="deployment" class="text-link" href="/docs/architecture/"
-              >持久化与部署</a
-            ><a class="text-link" href="/docs/applications/">HTTP API</a>
+            <a id="governance" class="text-link" href="https://github.com/orchpact/orchpact/blob/main/spec/orchflow-v1.md">OrchFlow 文件规范</a>
+            <a id="deployment" class="text-link" href="/docs/v1/operations/">团队部署与恢复</a>
+            <a class="text-link" href="/docs/v1/api/">HTTP API</a>
           </div>
         </div>
       </section>
@@ -274,8 +241,8 @@ uv run --frozen python -m orchpact compile examples/report-assistant/report-assi
             alt=""
         /></a>
         <nav aria-label="页脚导航">
-          <a href="/docs/">文档</a><a href="/docs/contributing/">参与贡献</a
-          ><a href="/docs/security/">安全报告</a
+          <a href="/docs/">文档</a><a href="https://github.com/orchpact/orchpact/blob/main/CONTRIBUTING.md">参与贡献</a
+          ><a href="https://github.com/orchpact/orchpact/blob/main/SECURITY.md">安全报告</a
           ><a href="https://github.com/orchpact/orchpact">GitHub ↗</a>
         </nav>
       </div>

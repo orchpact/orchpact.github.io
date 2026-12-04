@@ -47,8 +47,7 @@ jobs:
       - run: node --check src/assets/docs.js
       - run: node --check src/assets/diagrams.js
       - run: node --check src/assets/vendor/mermaid/mermaid.min.js
-      - run: node --check src/assets/home.js
-      - run: node --test tests/*.test.cjs
+      - run: node --test tests/search.test.cjs
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
         with:

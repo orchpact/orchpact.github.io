@@ -1,6 +1,6 @@
 # Contributing
 
-Use Python 3.11–3.13 and uv for static content. Rebuild React and shadcn/ui components with Node 22.13+ and npm. Run the build, link checker, Python tests and Node tests described in README.md. Technical reference docs originate in the main repository and are imported from an explicit clean commit; do not edit managed snapshots.
+Use Python 3.11–3.13 and uv for static content. Rebuild React and shadcn/ui components with Node 22.13+ and npm. Run the build, link checker, Python tests and Node tests described in README.md. Keep the published V1 guides aligned with the product repository's implementation and tests.
 
 Use Conventional Commits: `type(scope): description`, at most 72 characters, with optional scope. Allowed types: build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test.
 

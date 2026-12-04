@@ -1,10 +1,8 @@
-from hashlib import sha256
 import importlib.util
 import json
 from pathlib import Path
 import tempfile
 import unittest
-from zipfile import ZipFile
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('check',ROOT/'scripts/check.py');check=importlib.util.module_from_spec(spec);spec.loader.exec_module(check)
@@ -30,44 +28,36 @@ class SiteTests(unittest.TestCase):
     def test_complete_built_site_passes(self):
         errors,counts=check.validate(ROOT/'dist')
         self.assertEqual(errors,[])
-        self.assertGreaterEqual(counts['html_pages'],19)
+        self.assertEqual(counts['html_pages'], 7)
 
-    def test_moved_manuals_are_edited_here_and_linked_from_upstream_snapshots(self):
-        manual=(ROOT/'dist/docs/workflows/index.html').read_text()
-        self.assertIn('orchpact.github.io/edit/main/content/reference/workflows.md',manual)
-        self.assertNotIn('orchpact/edit/main/docs/WORKFLOWS.md',manual)
-        contracts=(ROOT/'dist/docs/contracts/index.html').read_text()
-        self.assertIn('<a href="/docs/workflows/">工作流协议</a>',contracts)
+    def test_only_v1_docs_are_published(self):
+        dist = ROOT / 'dist'
+        docs = dist / 'docs'
+        self.assertEqual({path.relative_to(docs).as_posix() for path in docs.rglob('*.html')}, {
+            'index.html', 'v1/index.html', 'v1/architecture/index.html',
+            'v1/operations/index.html', 'v1/api/index.html',
+        })
+        self.assertFalse((dist / 'source-docs.json').exists())
+        api = (docs / 'v1/api/index.html').read_text()
+        self.assertIn('orchpact.github.io/edit/main/content/reference/v1-api.md', api)
 
-    def test_public_handover_downloads_match_the_example_and_delivery_manifest(self):
-        assets = ROOT / 'dist/assets/equipment-handover'
-        source = ROOT / 'examples/equipment-handover'
-        with ZipFile(assets / 'example.zip') as bundle:
-            files = {path.relative_to(source).as_posix() for path in source.rglob('*')
-                     if path.is_file() and '__pycache__' not in path.parts}
-            self.assertEqual(set(bundle.namelist()), files)
-            for name in files:
-                self.assertEqual(bundle.read(name), (source / name).read_bytes(), name)
-        self.assertEqual((assets / 'workflow.json').read_bytes(), (source / 'workflow.json').read_bytes())
-        blocked = json.loads((assets / 'blocked-checks.json').read_bytes())
-        self.assertEqual(blocked['status'], 'blocked')
-        self.assertIn('T-04', blocked['checks']['commissioning']['message'])
-        with ZipFile(assets / 'delivery.zip') as delivery:
-            manifest = json.loads(delivery.read('交付清单.json'))
-            names = {name for name in delivery.namelist() if name.endswith('.docx')}
-            self.assertEqual(len(names), 12)
-            self.assertTrue(names <= manifest['sha256'].keys())
-            for name, digest in manifest['sha256'].items():
-                self.assertEqual(sha256(delivery.read(name)).hexdigest(), digest, name)
+    def test_homepage_uses_v1_report_flow(self):
+        dist = ROOT / 'dist'
+        home = (dist / 'index.html').read_text()
+        self.assertIn('运行报告助手', home)
+        self.assertIn('/docs/v1/operations/', home)
+        for retired in ('equipment-handover', 'home.js', 'fulfillment-release.json', 'release-review.json'):
+            self.assertFalse((dist / 'assets' / retired).exists(), retired)
 
-    def test_mermaid_pages_load_local_renderer_and_preserve_source(self):
-        for slug in ('architecture', 'execution'):
-            html=(ROOT/'dist/docs'/slug/'index.html').read_text()
-            self.assertIn('class="language-mermaid"',html)
-            scripts=('/assets/docs.js','/assets/vendor/mermaid/mermaid.min.js','/assets/diagrams.js')
-            self.assertEqual([html.index('src="'+url+'"') for url in scripts],sorted(html.index('src="'+url+'"') for url in scripts))
-            for url in scripts:self.assertIn('src="'+url+'" defer',html)
-        for path in ('index.html','docs/index.html'):
-            self.assertNotIn('/assets/vendor/mermaid/',(ROOT/'dist'/path).read_text())
+    def test_only_docs_with_mermaid_diagrams_load_the_renderer(self):
+        for path in (ROOT / 'dist/docs').rglob('*.html'):
+            html = path.read_text()
+            renderer = 'src="/assets/vendor/mermaid/mermaid.min.js" defer'
+            script = 'src="/assets/diagrams.js" defer'
+            contains_diagram = 'class="language-mermaid"' in html
+            self.assertEqual(renderer in html, contains_diagram, path)
+            self.assertEqual(script in html, contains_diagram, path)
+            if contains_diagram:
+                self.assertLess(html.index(renderer), html.index(script), path)
 
 if __name__=='__main__':unittest.main()
