@@ -10,13 +10,14 @@ test('the index uses unversioned routes and answers common task queries', () => 
   assert.deepEqual(data.map(row => row.url), [
     '/docs/', '/docs/getting-started/', '/docs/tutorials/first-workflow/', '/docs/tutorials/resources/',
     '/docs/tutorials/releases/', '/docs/tutorials/review/', '/docs/architecture/', '/docs/orchflow/',
-    '/docs/operations/', '/docs/api/', '/docs/roadmap/', '/docs/development/',
+    '/docs/plugins/', '/docs/operations/', '/docs/api/', '/docs/roadmap/', '/docs/development/',
   ]);
   assert.ok(data.every(row => !/\bv1\b/i.test(row.title)));
   for (const [query, expected] of [
     ['安装', '/docs/getting-started/'],
     ['API', '/docs/api/'],
     ['备份', '/docs/operations/'],
+    ['插件契约', '/docs/plugins/'],
     ['独立审核', '/docs/tutorials/review/'],
     ['文件规范', '/docs/orchflow/'],
     ['项目规划', '/docs/roadmap/'],

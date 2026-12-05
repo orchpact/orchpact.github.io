@@ -40,7 +40,7 @@ class SiteTests(unittest.TestCase):
         docs = dist / 'docs'
         self.assertEqual({path.relative_to(docs).as_posix() for path in docs.rglob('*.html')}, {
             'index.html', 'getting-started/index.html', 'architecture/index.html',
-            'operations/index.html', 'api/index.html', 'orchflow/index.html',
+            'operations/index.html', 'api/index.html', 'orchflow/index.html', 'plugins/index.html',
             'roadmap/index.html', 'development/index.html',
             'tutorials/first-workflow/index.html', 'tutorials/resources/index.html',
             'tutorials/releases/index.html', 'tutorials/review/index.html',

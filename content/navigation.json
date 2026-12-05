@@ -49,6 +49,12 @@
   },
   {
     "section": "技术参考",
+    "slug": "plugins",
+    "title": "插件契约与开发",
+    "file": "content/reference/plugins.md"
+  },
+  {
+    "section": "技术参考",
     "slug": "operations",
     "title": "团队部署、备份与恢复",
     "file": "content/reference/operations.md"

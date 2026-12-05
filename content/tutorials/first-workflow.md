@@ -15,13 +15,13 @@
 
 ## 准备模型和作者画布
 
-按[安装与首次交付](/docs/getting-started/)打开本机作者画布并保持服务运行。新建的文本应用使用工作空间模型。没有模型账号时，在源码目录另开终端，启动仅用于本节指定输入的本机测试服务。
+按[安装与首次交付](/docs/getting-started/)安装独立前端、`text-model` 插件并启动空白共享宿主。用工作空间管理员登录作者入口。没有模型账号时，在源码目录另开终端，启动本机测试服务。
 
 ```sh
-uv run --frozen python tests/workspace_model_fixture.py --port 8893
+uv run --no-sync python tests/workspace_model_fixture.py --port 8893
 ```
 
-作者画布打开「模型设置」，「模型服务地址」填终端打印的地址，「模型名称」填 `loopback`，密钥留空，点击「保存配置」。看到「已保存模型配置」即可继续。已有可用的文本模型时，可以沿用当前设置，练习时自行核对每次生成内容。 [模型配置详情](/docs/tutorials/resources/#配置工作空间文本模型)
+保持该终端运行，下一步在新应用中保存并绑定连接。已为同一工作空间配置好 `writer` 时可沿用绑定。 [模型配置详情](/docs/tutorials/resources/#配置工作空间文本模型)
 
 ## 第一步　创建空白应用
 
@@ -30,6 +30,7 @@ uv run --frozen python tests/workspace_model_fixture.py --port 8893
 3. 将「应用标识」填为 `meeting-actions`。这个标识将进入应用地址，已被占用时可换成 `meeting-actions-demo`。
 4. 将「输入字段」改为 `transcript`，将「输入名称」改为「会议原文」。前者用于接线，后者会成为表单字段的名称。
 5. 点击「创建空白应用」。新画布左侧应显示应用名称，中间只有「应用输入」，其输出端口为 `transcript`。
+6. 打开「工作空间模型设置」，「模型服务地址」填替身打印的完整地址，「模型名称」填 `loopback`，密钥留空，点击「保存配置」。再进「工作空间插件」，选择文本模型 `model.text.generate@1`，填别名 `writer`、选择刚保存的连接修订并绑定。看到「已绑定 · writer」后关闭面板。
 
 ## 第二步　把原文接到模型，先返回一份清单
 
@@ -67,11 +68,11 @@ uv run --frozen python tests/workspace_model_fixture.py --port 8893
 
 ### 安装并绑定检查规则
 
-在源码仓库根目录运行。
+这里使用会议应用专用的负责人规则。它随产品源码的测试夹具提供，需要额外安装，与首版字段规则插件的接口不同。在源码仓库根目录运行。
 
 ```sh
-uv build --wheel plugins/action-owner-check --out-dir artifacts/wheels
-uv run --frozen python -m orchpact plugins install artifacts/wheels/orchpact_action_owner_check-1.0.0-py3-none-any.whl
+uv build --wheel tests/fixtures/plugins/action-owner-check --out-dir artifacts/wheels
+uv run --no-sync python -m orchpact plugins install artifacts/wheels/orchpact_action_owner_check-1.0.0-py3-none-any.whl
 ```
 
 如果构建输出的 wheel 文件名不同，安装时用实际名称。回到刚才的画布，打开顶栏「插件」（工作空间插件），点「刷新插件」。找到「检查行动项负责人」，把「资源别名」填为 `owners`，点「绑定到工作空间」。确认显示「已绑定 · owners」后关闭面板。已绑定到另一别名时，可用「添加别名」补上 `owners`。
@@ -126,7 +127,7 @@ uv run --frozen python -m orchpact plugins install artifacts/wheels/orchpact_act
 /api/applications/meeting-actions/runs/<run_id>/trace/main%401/revision_edit
 ```
 
-在 `calls` 中读取 `prompt`、`inputs`、`raw_response` 和 `output`。前两项说明这一轮送入了什么，后两项可对照模型原文和校验后的节点输出。修订调用按 `sequence` 查找，核对 `inputs.original` 是当时显示的稿，`inputs.note` 是那次提交的补充。只试过直接返回的运行没有修订调用。 [作者工作台 API](/docs/api/#作者工作台-api)
+在 `calls` 中读取 `prompt`、`inputs`、`raw_response` 和 `output`。前两项说明这一轮送入了什么，后两项可对照模型原文和校验后的节点输出。修订调用按 `sequence` 查找，核对 `inputs.original` 是当时显示的稿，`inputs.note` 是那次提交的补充。只试过直接返回的运行没有修订调用。 [作者工作台 API](/docs/api/)
 
 ## 第五步　发布这次验证过的版本
 
@@ -142,4 +143,4 @@ uv run --frozen python -m orchpact plugins install artifacts/wheels/orchpact_act
 
 如果交付还要求每项有截止日期，需要在相应规则中检查日期，并用「有负责人但没日期」的用例验证会进入补充。只把日期写进提示词，现有检查仍只判断清单格式和署名。
 
-想对照完成后的定义，可以最后查看 `examples/meeting-actions/meeting-actions.orchflow`。 [会议行动项示例源码](https://github.com/orchpact/orchpact/tree/main/examples/meeting-actions)
+工作区中的 `frontend/test/browser-meeting.mjs` 记录了从空白创建、接线、修订、导出和导入的浏览器验收。`tests/fixtures/workflows/meeting-actions/` 还保留了旧模型契约的流程用作回归材料。要在当前宿主使用自己的会议应用，请从上述试运行导出带模型插件契约的版本。 [版本导出与导入](/docs/tutorials/releases/)

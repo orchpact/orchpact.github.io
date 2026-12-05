@@ -4,13 +4,13 @@
 
 ## 准备两个读者身份
 
-按[安装与首次交付](/docs/getting-started/)的持久数据库选项启动作者画布。运维终端也要通过 `ORCHPACT_DEMO_DATABASE_URL` 连接同一库，登记身份的命令才会被当前宿主读取。若该终端同时设置了 `ORCHPACT_DATABASE_URL`，身份和岗位命令会优先使用它，本机演练请确保指向的是演练库。
+按[安装与首次交付](/docs/getting-started/)启动共享宿主，运维终端使用同一个 `ORCHPACT_DATABASE_URL`。本例沿用 `report-demo` 工作空间。用管理员身份按[插件教程](/docs/tutorials/resources/)保存本机模型连接，将文本模型绑定为 `writer`、本地待办绑定为 `inbox`。也可以在本练习的文件导入后完成绑定，务必在试运行前完成。
 
-为工作空间配置[本机模型替身](/docs/tutorials/resources/#用本机模型替身完成练习)或自己的文本模型。本练习使用替身已支持的 `topic`、`material` 和 `title`、`body` 字段，无需远程账号。准备两个相互独立的浏览器配置文件，分别代表发起人和审核员。同一配置文件里的普通标签页会共用身份。
+本练习使用回环替身支持的 `topic`、`material` 和 `title`、`body` 字段。准备两个独立浏览器配置文件，分别代表发起人和审核员。两人使用各自在读者入口的会话。
 
 ## 声明输入、候选与审核动作
 
-在源码仓库根目录运行 `mkdir -p artifacts`，用编辑器创建空文件 `artifacts/recovery-review.orchflow`。依次写入本页三个 `text` 代码块，先写应用、预算、候选和补件提示词。
+在源码仓库根目录运行 `mkdir -p artifacts`，用编辑器创建空文件 `artifacts/recovery-review.orchflow`。依次写入本页三个 `text` 代码块，先写应用、候选、资源和补件提示词。
 
 ```text
 orchflow 1
@@ -20,15 +20,24 @@ app recovery-review {
   entry = recovery@1
   input_labels = { topic = "项目名称" material = "需补交的凭证" }
 }
-budget { payer = instance.original_payer scope = instance_and_descendants max_credits = 1 }
 
 type Brief { record = { title = NonemptyText body = NonemptyText } }
 type Material { tag = material source = Ref<Brief> payload = NonemptyText }
-resource writer { kind = core.text effects = [model.writer] usage = tokens }
+type TaskBinding {
+  record = { instance_id = NonemptyText wait_id = NonemptyText candidate_id = NonemptyText
+             source_revision = NonemptyText payload_sha256 = NonemptyText }
+}
+type TaskActions { list = Text }
+resource writer { kind = plugin interface = model.text.generate@1 effects = [plugin.model] usage = request }
+resource inbox {
+  kind = plugin interface = human.task.open@1
+  inputs = { binding = TaskBinding label = Text recipient = Text actions = TaskActions }
+  output = NonemptyText effects = [plugin.inbox] usage = request
+}
 prompt brief = "根据项目名称和需补交的凭证写一份简短说明。title 为标题，body 列出应提交的材料。仅复述需求，不虚构恢复结果。"
 ```
 
-`Brief` 是模型生成的补件说明。`Material` 把说明的修订引用与本轮展示的文本放在同一个候选里。预览文本会随等待点变化，依次是补件说明、发起人提交的材料或审核退回理由。预算为一个单位，因为只在开始时写一次说明，退回到补件表单时复用原说明引用。
+`Brief` 是模型生成的补件说明。`Material` 把说明的修订引用与本轮展示的文本放在同一个候选里。预览文本会随等待点变化，依次是补件说明、发起人提交的材料或审核退回理由。只有开始时调用一次模型，退回到补件表单时复用原说明引用。三个等待点都明确选用 `inbox` 任务渠道。
 
 继续追加动作声明和验收策略。`form` 动作提交必填文本，`explicit_confirmation` 动作要求审核员点击确认，本例没有额外字段。`reviewed` 指定只有工作空间内获分配的独立审核员可以批准当前候选。
 
@@ -59,7 +68,7 @@ policies {
 flow recovery@1 {
   inputs = { topic = NonemptyText material = NonemptyText }
   output = Accepted<Material>
-  effects = { allow = [read.args, read.review_subject, model.writer, wait.owner, wait.reviewer, accept.reviewer] }
+  effects = { allow = [read.args, read.review_subject, plugin.model, plugin.inbox, wait.owner, wait.reviewer, accept.reviewer] }
   entry = prepare
 
   node prepare {
@@ -68,7 +77,7 @@ flow recovery@1 {
   }
   node collect(request = Ref<Brief>) {
     AWAIT review { type = Material source = $request payload = $request.body }
-      interaction { actor = owner label = "补交恢复演练材料" actions = [submit_material] }
+      channel inbox interaction { actor = owner label = "补交恢复演练材料" actions = [submit_material] }
       -> submitted(event = $event)
   }
   node submitted(event = Event<review>) {
@@ -78,7 +87,7 @@ flow recovery@1 {
   }
   node review_material(request = Ref<Brief>, material = NonemptyText) {
     AWAIT review { type = Material source = $request payload = $material }
-      interaction { actor = reviewer role = exercise_reviewer label = "审核恢复演练材料"
+      channel inbox interaction { actor = reviewer role = exercise_reviewer label = "审核恢复演练材料"
                     actions = [return_material, approve] }
       -> decision(event = $event)
   }
@@ -90,7 +99,7 @@ flow recovery@1 {
   }
   node resubmit(request = Ref<Brief>, reason = NonemptyText) {
     AWAIT review { type = Material source = $request payload = $reason }
-      interaction { actor = owner label = "按退回意见补件" actions = [submit_material] }
+      channel inbox interaction { actor = owner label = "按退回意见补件" actions = [submit_material] }
       -> submitted(event = $event)
   }
   node accept(event = Event<review.approve>) {
@@ -105,7 +114,7 @@ flow recovery@1 {
 运行以下命令验证，再用 JSON 查看节点指令和 `program_sha256`。可临时删除 `decision` 中的 `approve` 分支，重新编译观察分支覆盖诊断，再恢复该行。
 
 ```sh
-uv run --frozen python -m orchpact compile artifacts/recovery-review.orchflow > artifacts/recovery-review.ir.json
+uv run --no-sync python -m orchpact compile artifacts/recovery-review.orchflow > artifacts/recovery-review.ir.json
 ```
 
 ## 在画布调整岗位并发布
@@ -118,15 +127,17 @@ uv run --frozen python -m orchpact compile artifacts/recovery-review.orchflow > 
 
 ## 登记发起人和审核员
 
-两位使用者分别在自己的浏览器配置文件里打开固定版本链接。从「登记使用身份」复制完整的 `reader:…` 浏览器标识。在受信运维终端将 `owner_reader` 和 `reviewer_reader` 分别设为这两个值，执行登记。`staff01`、`staff02` 是本次演练中两个不同的账号。用自己的工作空间做演练时，按实际账号和工作空间调整命令。
+运维用下列命令授予两位成员读者资格，只给 `staff02` 授予流程中选定的审核岗位。若画布上保留了原岗位 `exercise_reviewer`，请相应替换命令中的岗位名。
 
 ```sh
-uv run --frozen python -m orchpact identities link --workspace report-demo --reader "$owner_reader" --principal staff01
-uv run --frozen python -m orchpact identities link --workspace report-demo --reader "$reviewer_reader" --principal staff02
-uv run --frozen python -m orchpact roles grant --workspace report-demo --actor account:staff02 --role recovery_evidence_reviewer
+uv run --no-sync python -m orchpact host members grant --workspace report-demo --principal staff01 --role reader
+uv run --no-sync python -m orchpact host members grant --workspace report-demo --principal staff02 --role reader
+uv run --no-sync python -m orchpact roles grant --workspace report-demo --actor account:staff02 --role recovery_evidence_reviewer
+uv run --no-sync python -m orchpact host sessions issue --workspace report-demo --principal staff01 --surface app
+uv run --no-sync python -m orchpact host sessions issue --workspace report-demo --principal staff02 --surface app
 ```
 
-双方点「刷新身份」，展开「当前身份」，核对账号分别是 `account:staff01` 和 `account:staff02`。共享宿主可由成员直接登录，管理员仍需单独授予流程声明的审核岗位。 [团队部署、备份与恢复](/docs/operations/)
+将各自的登录码单独交给对应成员。双方在自己的浏览器打开同一固定版本链接，在读者入口登录。共享宿主从会话得到 `account:staff01` 或 `account:staff02`；工作流岗位授权与登录成员资格分别维护。 [团队部署、备份与恢复](/docs/operations/)
 
 ## 退回原稿并批准第二版
 
@@ -141,23 +152,23 @@ uv run --frozen python -m orchpact roles grant --workspace report-demo --actor a
 可在第一版进入待审时，额外验证发起人兼有审核岗位的情况。在隔离演练库中临时为发起人授予 `recovery_evidence_reviewer`。
 
 ```sh
-uv run --frozen python -m orchpact roles grant --workspace report-demo --actor account:staff01 --role recovery_evidence_reviewer
+uv run --no-sync python -m orchpact roles grant --workspace report-demo --actor account:staff01 --role recovery_evidence_reviewer
 ```
 
 发起人刷新自己的「审核待办」，仍然看不到自己发起的这条运行。核对后撤回临时授权，由另一位审核员继续演练。
 
 ```sh
-uv run --frozen python -m orchpact roles revoke --workspace report-demo --actor account:staff01 --role recovery_evidence_reviewer
+uv run --no-sync python -m orchpact roles revoke --workspace report-demo --actor account:staff01 --role recovery_evidence_reviewer
 ```
 
 ## 扩展为 Word 交付
 
-完成文本练习后，可以让同一个审核流程交付 DOC-08 Word 文件。目标是把审过的原文送入模板，审批以前仍只展示文本。先构建示例仓库里的模板插件，再在演练库绑定。若构建输出不同的文件名，使用终端打印的实际路径。
+完成文本练习后，可以让同一个审核流程交付 DOC-08 Word 文件。目标是把审过的原文送入模板，审批以前仍只展示文本。这个扩展用 DOC-08 专用测试插件，接口接受「项目名和审核材料」。先从产品源码的测试夹具构建该插件，再在演练库绑定。若构建输出不同的文件名，使用终端打印的实际路径。
 
 ```sh
-uv build --wheel examples/doc08-review/word-plugin --out-dir artifacts/wheels
-uv run --frozen python -m orchpact plugins install artifacts/wheels/orchpact_doc08_word-1.0.0-py3-none-any.whl
-uv run --frozen python -m orchpact plugins bind doc08-word --workspace report-demo --as recovery_word
+uv build --wheel tests/fixtures/workflows/doc08-review/word-plugin --out-dir artifacts/wheels
+uv run --no-sync python -m orchpact plugins install artifacts/wheels/orchpact_doc08_word-1.0.0-py3-none-any.whl
+uv run --no-sync python -m orchpact plugins bind doc08-word --workspace report-demo --as recovery_word
 ```
 
 1. 在编辑器中把自己写的 `recovery-review.orchflow` 另存为 `recovery-word-review.orchflow`。把 `app` 标识改为 `recovery-word-review`，把 `review_material` 的角色改为已经授予审核员的 `recovery_evidence_reviewer`。将下面的类型和资源声明加在流程之前。它告诉宿主，插件需要项目名与审核材料，返回 DOCX。
@@ -186,7 +197,7 @@ uv run --frozen python -m orchpact plugins bind doc08-word --workspace report-de
    node deliver(file = Docx) { RETURN $file }
    ```
 
-3. 运行 `uv run --frozen python -m orchpact compile artifacts/recovery-word-review.orchflow` 检查新文件，再按上文将它导入为新应用、编译、试运行和发布。试运行能到达补件等待时，前置资源已可用；看到缺少 `recovery_word` 时，核对插件装在宿主环境并已绑定到当前工作空间。
+3. 运行 `uv run --no-sync python -m orchpact compile artifacts/recovery-word-review.orchflow` 检查新文件，再按上文将它导入为新应用、编译、试运行和发布。试运行能到达补件等待时，前置资源已可用；看到缺少 `recovery_word` 时，核对插件装在宿主环境并已绑定到当前工作空间。
 4. 从新发布链接重复上面的退回与补件。批准第二版后，发起人刷新原运行，点击「下载 Word」。检查文档的「恢复抽查」段是否有项目名称和第二版材料，例如日志 `R02`。只有批准路径能到达 `generate`，因此先前退回的文字不会写入文件。
 
-可用仓库中的完整 DOC-08 应用与自己的版本对照。两者都把批准的候选传给同一模板接口。 [DOC-08 示例源码](https://github.com/orchpact/orchpact/tree/main/examples/doc08-review) · [OrchFlow 文件规范](/docs/orchflow/#人为介入与独立审核)
+业务模板和专用实现位于产品源码 `tests/fixtures/workflows/doc08-review/word-plugin/`。该应用示例用于本地验收；核心提供等待、当前候选绑定和验收指令，独立岗位与 DOC-08 文本由工作流声明。 [OrchFlow 文件规范](/docs/orchflow/)

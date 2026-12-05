@@ -2,7 +2,11 @@
 
 本站是 Orchpact 的官网和文档仓库。 [文档总览](https://orchpact.github.io/docs/) · [安装与首次交付](https://orchpact.github.io/docs/getting-started/) · [项目规划](https://orchpact.github.io/docs/roadmap/)
 
-首页用报告助手说明从提交材料到确认交付的过程。[首次交付教程](https://orchpact.github.io/docs/getting-started/)带读者在本机修改流程、检查数据连线、试运行并发布。Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。搜索和主题控件由 React 与 shadcn/ui 构建。
+当前手册依据 2026-12-05 核对的 Python 产品工作树 `0.1.0.dev1`。相应重构位于产品提交 `5a8b34c` 之后的本地修改。手册以版本、源码相对路径和可复核的测试标识这些行为；公开仓库首页用于查找项目。
+
+首页以显式导入的四插件报告助手说明补件、修订和确认交付。首次交付教程带读者从空工作空间导入定义、绑定资源、试运行并发布。要亲手连接节点，可跟做从空白画布搭建会议行动项的练习。[安装与首次交付](content/tutorials/getting-started.md) · [从空白画布创建工作流](content/tutorials/first-workflow.md)
+
+Python-Markdown 生成教程、参考文档与目录，正文和导航可在关闭 JavaScript 时阅读。搜索和主题控件由 React 与 shadcn/ui 构建。
 
 官网和文档遵循[视觉规范](design/identity/README.md)。靛蓝用于品牌与主操作，荧光黄标记示例中最终验收的交付。明暗主题、字标、图标和分享图均来自本站仓库。
 
@@ -19,6 +23,7 @@ uv sync --frozen
 uv run python scripts/build.py
 uv run python scripts/check.py
 uv run python -m unittest discover -s tests
+node --check src/assets/docs.js
 node --test tests/search.test.cjs
 uv run python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
@@ -45,7 +50,7 @@ python3 scripts/sync_identity.py --check
 - `content/pages/`：文档总览等站内入口。
 - `content/tutorials/`：安装、流程创作、运行发布、资源绑定和审核教程。
 - `content/reference/`：架构、运维、HTTP API、OrchFlow 文件规范、开发与验收。
-- `content/reference/design/`：项目规划与设计文档。
+- `content/reference/design/`：对外的项目规划与验收范围。详细的 [Orchpact 架构设计稿](design/architecture/orchpact-architecture.md) 在 `design/architecture/` 维护，公开的执行架构与 [插件开发参考](content/reference/plugins.md) 收录在技术参考。
 - `content/navigation.json`：当前发布页面的分组、标题和 URL，也是搜索索引和站点地图的范围。
 - `scripts/`：静态构建和站内链接检查。
 
